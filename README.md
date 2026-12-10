@@ -34,12 +34,12 @@ Repo này là những skill mình thấy thực sự hữu dụng. Bạn có th�
 
 ### Hiểu code do agent viết
 
-Spec và plan của agent viết cho máy đọc, người đọc rất mệt. Hai skill này viết lại cho người, tập trung vào **những gì agent tự quyết** chứ không nhắc lại yêu cầu của bạn.
+Spec, plan và code của agent viết cho máy đọc, người đọc rất mệt. Hai skill này viết lại cho người: nhắc ngắn bạn đã yêu cầu gì, rồi tập trung vào **những gì agent tự quyết**.
 
 | Skill | Làm gì |
 |---|---|
-| [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn gọn: hệ thống làm gì, các module, các luồng nghiệp vụ, các logic chính (xử lý xung đột, lỗi…), và chỗ agent làm khác yêu cầu. |
-| [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đưa một folder, skill tự tìm code và tài liệu rồi viết 2 bản. **Tổng quan** (một agent): hệ thống làm gì, các module chính, các luồng nghiệp vụ gắn với module — ngắn gọn. **Chi tiết** (các subagent đọc code và đọc luồng song song): thêm tư duy thiết kế, các logic chính như xung đột và auth, nhiệm vụ từng file và folder, chỗ code khác yêu cầu, kèm `file:line` làm chứng. |
+| [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn, dễ hiểu: hệ thống làm gì, tư duy thiết kế, các module, các luồng nghiệp vụ, các logic chính (xung đột, auth, lỗi…), chỗ agent làm khác yêu cầu. |
+| [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đưa một folder, skill đọc code và tài liệu rồi viết 2 bản. **Tổng quan:** hệ thống làm gì, các module, các luồng chính. **Chi tiết:** thêm tư duy thiết kế, logic chính, nhiệm vụ từng file và folder. |
 
 ## Các skill nối với nhau thế nào
 
@@ -93,6 +93,7 @@ Gọi tên skill trong lúc chat với agent, ví dụ:
 /xt-research Model Context Protocol
 xt-standard-note NOTE.md
 xt-explain-plan docs/superpowers/plans/2026-12-10-feature.md
+xt-explain-architecture D:/my-project
 ```
 
 Agent cũng tự dùng skill khi yêu cầu của bạn khớp với mô tả, ví dụ khi bạn nói "plan dài quá đọc không hiểu" hoặc "chuẩn hóa note này giúp mình".
