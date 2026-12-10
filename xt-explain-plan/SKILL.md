@@ -20,8 +20,18 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của bản này n�
 - Plan đã được làm một phần hoặc toàn bộ: ghi tình trạng ở đầu file, vẫn giải thích theo plan; chỗ code thật khác plan ghi ở mục 5. Muốn giải thích theo code thì gợi ý người dùng chạy `xt-explain-architecture`.
 
 ### Bước 2: Đọc — một mình hay song song
-- **Mặc định tự đọc.**
-- Spec + plan dài hơn ~800 dòng, hoặc có từ 4 module trở lên: giao song song 2–3 subagent (`Explore` hoặc `general-purpose`), mỗi agent một góc — (a) module và cách chia, (b) các luồng nghiệp vụ, (c) logic và quy tắc agent tự đặt. Mỗi agent trả về ý kèm dẫn chứng (mục hoặc task nào trong spec/plan). Agent chính gộp lại và tự viết.
+Đếm số dòng spec + plan bằng lệnh. Chia việc chỉ có lợi khi một agent đọc không nổi; chia nhỏ hơn thì chậm hơn tự đọc và dễ mất mạch giữa các phần.
+
+| Tổng spec + plan | Cách đọc |
+|---|---|
+| ≤ ~2.500 dòng | **Tự đọc hết**, không dùng subagent. |
+| Lớn hơn | **Chia theo khúc plan** như dưới. |
+
+**Cách chia:**
+- **Agent chính tự đọc spec** (phần liên quan) — spec mang ý đồ và yêu cầu, cần nắm trọn.
+- Plan cắt thành các khúc ~1.000–1.500 dòng, **cắt ở ranh giới task** (không cắt giữa task); nhiều plan thì mỗi plan một khúc. Tối đa 4 subagent (`Explore` hoặc `general-purpose`), giao trong một lượt.
+- Mỗi subagent đọc khúc của mình và trả về dữ kiện gọn, mỗi ý kèm số task: (a) module/thành phần được tạo hoặc sửa và việc của nó; (b) hành vi người dùng thấy được; (c) quy tắc, con số, xử lý lỗi/xung đột mà plan đặt ra; (d) chỗ plan khác hoặc vượt spec. Không chép tên hàm, đường dẫn, code.
+- Agent chính gộp, đối chiếu với spec, rồi tự viết.
 
 ### Bước 3: Phân loại từng ý
 Với mỗi ý trong spec/plan, xếp vào một trong ba loại:

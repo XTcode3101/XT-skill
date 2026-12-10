@@ -17,19 +17,31 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của bản này n�
 - Không đọc file bí mật (`.env`, khóa, token); chỉ ghi là có tồn tại.
 
 ### Bước 2: Lập bản đồ module
-Tự làm, nhanh: xem cây thư mục, điểm vào (main, server, router, CLI), file cấu hình build, README. Chia code thành các **module theo trách nhiệm** (không nhất thiết theo thư mục); file nằm giữa hai module thì xếp vào module gọi nó nhiều nhất. Đếm số file code (không tính test, file sinh tự động, `node_modules`, `dist`, `build`, `.venv`; prompt/markdown/skill là tài nguyên, không phải code).
+Tự làm, nhanh: xem cây thư mục, điểm vào (main, server, router, CLI), file cấu hình build, README. Chia code thành các **module theo trách nhiệm** (không nhất thiết theo thư mục); file nằm giữa hai module thì xếp vào module gọi nó nhiều nhất. Đo kích thước bằng lệnh (không ước lượng): **số file code và tổng số dòng code** — không tính test, file sinh tự động, `node_modules`, `dist`, `build`, `.venv`; prompt/markdown/skill là tài nguyên, không phải code. Ghi luôn số dòng của từng module.
 
 Liệt kê luôn **danh sách luồng nghiệp vụ dự kiến** từ route, màn hình, lệnh CLI, spec. Người dùng cuối luôn là đối tượng đầu tiên của luồng, kể cả khi họ đi qua hệ thống trung gian; thao tác của admin cũng là luồng người dùng (người dùng là admin).
 
 ### Bước 3: Đọc sâu — một mình hay song song
-- **Dưới 4 module và dưới ~30 file code: tự đọc.**
-- **Từ 4 module hoặc ~30 file code trở lên: giao song song**, mỗi subagent `code-explorer` một module (không có `code-explorer` thì dùng `Explore` hoặc `general-purpose`; module nhỏ thì gom 2–3 cái cho một agent; tối đa ~6 agent). Gửi tất cả trong một lượt để chạy cùng lúc. Lời dặn lấy từ `module-reader-prompt.md` trong thư mục skill này, điền tên module, danh sách file, mô tả ngắn các module khác, và danh sách luồng dự kiến ở Bước 2.
-- Không gọi được subagent → tự đọc lần lượt từng module theo đúng các phần trong `module-reader-prompt.md`.
-- Sau khi agent trả về:
-  - Với kết quả của **từng** agent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên → tự đọc lại cả module đó.
+Chia việc chỉ có lợi khi một agent đọc không nổi. Chia quá nhỏ thì chậm hơn tự đọc (tốn công giao việc, gộp, kiểm tra lại) và mất khả năng nối luồng giữa các module. Quyết định theo **kích thước đo ở Bước 2**, không theo số module:
+
+| Kích thước code | Cách đọc |
+|---|---|
+| ≤ ~60 file **và** ≤ ~10.000 dòng | **Tự đọc hết**, không dùng subagent. |
+| Lớn hơn | **Chia lô**: số agent = tổng dòng ÷ ~6.000, làm tròn lên, tối đa 5. |
+
+**Cách chia lô:**
+- Mỗi lô ~4.000–8.000 dòng (~15–40 file), gồm **trọn một hoặc vài module liền nhau** — module hay gọi nhau thì cho chung lô. Module quá lớn thì cắt theo thư mục con.
+- **Agent chính tự đọc phần "keo"**: điểm vào, router, cấu hình, chỗ khởi tạo và nối các module. Phần này không giao cho ai, vì nó là xương sống của các luồng nghiệp vụ. Đọc trong lúc chờ các lô chạy.
+- Giao tất cả các lô trong **một lượt** để chạy cùng lúc, dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpose`). Lời dặn lấy từ `module-reader-prompt.md` trong thư mục skill này: điền các module và file của lô, mô tả 1 dòng các module khác, danh sách luồng dự kiến ở Bước 2.
+- Subagent trả về **dữ kiện gọn theo mẫu** (không viết văn), để agent chính gộp nhanh.
+
+Không gọi được subagent → tự đọc lần lượt từng lô theo đúng các phần trong `module-reader-prompt.md`.
+
+**Sau khi các lô trả về:**
+  - Với kết quả của **từng** agent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên → tự đọc lại cả lô đó.
   - Ý nào thiếu `file:line` → tự kiểm tra trong code, không kiểm được thì bỏ.
   - Mở code kiểm tra lại mọi ý sẽ đưa vào mục 4 (logic) và các điểm bất thường.
-  - Luồng nghiệp vụ đi qua nhiều module → tự ghép các mảnh từ nhiều agent, đọc thêm chỗ nối giữa các module.
+  - Luồng nghiệp vụ đi qua nhiều lô → ghép các mảnh của từng lô vào xương sống "keo" đã tự đọc; chỗ nào còn hở thì đọc thêm code ở đó.
 
 ### Bước 4: Viết `docs/explain-architecture.md`
 Không có `docs/` thì tạo. Đã có file: phạm vi trùng thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi); phạm vi khác thì tạo `explain-architecture-<phạm-vi>.md`.
