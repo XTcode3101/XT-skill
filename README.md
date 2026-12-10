@@ -39,7 +39,7 @@ Spec và plan của agent viết cho máy đọc, người đọc rất mệt. H
 | Skill | Làm gì |
 |---|---|
 | [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn gọn: hệ thống làm gì, các module, các luồng nghiệp vụ, các logic chính (xử lý xung đột, lỗi…), và chỗ agent làm khác yêu cầu. |
-| [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Subagent đọc code thật, agent chính điều phối và viết ra 2 bản: **bản tổng quan** dễ hiểu (đọc 10–15 phút để nắm bức tranh) và **bản chi tiết** để đọc kỹ lấy tư duy: tư duy thiết kế, từng luồng, từng quy tắc, mỗi file làm gì, kèm `file:line` làm chứng. |
+| [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đưa một folder, skill tự tìm code và tài liệu rồi viết 2 bản. **Tổng quan** (một agent): hệ thống làm gì, các module chính, các luồng nghiệp vụ gắn với module — ngắn gọn. **Chi tiết** (các subagent đọc code và đọc luồng song song): thêm tư duy thiết kế, các logic chính như xung đột và auth, nhiệm vụ từng file và folder, chỗ code khác yêu cầu, kèm `file:line` làm chứng. |
 
 ## Các skill nối với nhau thế nào
 
