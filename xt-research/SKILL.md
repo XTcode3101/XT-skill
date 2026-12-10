@@ -1,6 +1,6 @@
 ---
 name: xt-research
-description: Tìm kiếm, chấm điểm và chọn lọc tài liệu kỹ thuật trên mạng hoặc cục bộ về một chủ đề theo thứ tự ưu tiên (Web/Docs chính thống → README & mã nguồn GitHub → Blog kỹ thuật uy tín), lưu thành file resource.md. Dùng khi người dùng gọi "xt-research", yêu cầu tìm tài liệu tham khảo chọn lọc, gom link học tập, hoặc lập file resource.md cho một chủ đề.
+description: 'Use when người dùng gọi "xt-research", muốn tìm tài liệu tham khảo chất lượng cho một chủ đề kỹ thuật, nói "tìm tài liệu", "gom link học", "nên đọc gì để học X", hoặc cần file resource.md.'
 ---
 
 # XT Research — Thu thập & Chọn lọc Tài liệu Chuẩn (`resource.md`)

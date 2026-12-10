@@ -1,6 +1,6 @@
 ---
 name: xt-report
-description: Đọc sâu các tài liệu từ resource.md, danh sách link hoặc repo GitHub để tổng hợp thành báo cáo học tập kỹ thuật chi tiết, cô đọng, không lan man và lưu vào report.md. Dùng khi người dùng gọi "xt-report", đưa file resource.md hoặc link GitHub/docs và yêu cầu viết báo cáo học tập, tổng hợp kiến thức chi tiết, hoặc tạo file report.md.
+description: 'Use when người dùng gọi "xt-report", đưa resource.md, danh sách link, docs hoặc repo GitHub và muốn có báo cáo học tập kỹ thuật, nói "tổng hợp kiến thức", "viết report", hoặc cần file report.md.'
 ---
 
 # XT Report — Tổng hợp Báo cáo Học tập Kỹ thuật (`report.md`)
