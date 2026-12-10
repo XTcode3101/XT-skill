@@ -10,7 +10,7 @@ Người dùng đưa một folder. Skill tự tìm code và tài liệu trong đ
 | File | Để làm gì | Ai làm |
 |---|---|---|
 | `docs/explain-architecture-overview.md` | **Tổng quan**: hệ thống làm gì, các module chính, các luồng nghiệp vụ chính gắn với module. Ngắn gọn, dễ hiểu. | Một agent (agent chính) |
-| `docs/explain-architecture-detail.md` | **Chi tiết**: như trên nhưng viết kỹ, thêm tư duy thiết kế, các logic chính (xung đột, auth, lỗi, giới hạn…), nhiệm vụ từng file và folder, chỗ code khác yêu cầu. Mỗi ý có `file:line` làm chứng. | Các subagent đọc, agent chính gộp và viết |
+| `docs/explain-architecture-detail.md` | **Chi tiết**: như trên nhưng đầy đủ hơn, thêm tư duy thiết kế, các logic chính (xung đột, auth, lỗi, giới hạn…), nhiệm vụ file và folder, chỗ code khác yêu cầu. Vẫn viết cho người đọc dễ hiểu; `file:line` để ở những chỗ quan trọng cho ai muốn mở code kiểm. | Các subagent đọc, agent chính gộp và viết |
 
 Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản nằm ở **những gì agent tự quyết khi code**: cách chia module, cách các tình huống sử dụng chạy qua code, các quy tắc xử lý lỗi và xung đột.
 
@@ -34,7 +34,7 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản n�
 
 **3. Các luồng nghiệp vụ chính** — mỗi tình huống sử dụng một mục ngắn, đặt tên theo việc người dùng làm ("Gửi câu hỏi", "Mất mạng giữa chừng"), không theo endpoint hay hàm. Mỗi luồng 3–6 câu theo kiểu "bạn làm A → hệ thống làm B → bạn thấy C", ghi rõ **đi qua module nào theo thứ tự nào**. Vẽ sơ đồ `sequenceDiagram` cho 1–2 luồng tiêu biểu.
 
-Đầu file có link sang bản chi tiết và ngày viết. Không có `file:line`, tên hàm hay tên file.
+Đầu file có link sang bản chi tiết và ngày viết. Không có `file:line`, tên hàm hay tên file. Viết như giải thích cho một người mới vào dự án: tránh thuật ngữ, cần thì giải thích ngay; được dùng so sánh đời thường nếu nó giúp hiểu nhanh hơn.
 
 **Danh sách module và luồng ở bản tổng quan là bản đồ để giao việc cho bản chi tiết.**
 
@@ -63,41 +63,38 @@ Không gọi được subagent thì agent chính tự làm cả hai vai, theo đ
 ### Bước 5: Viết bản chi tiết
 `docs/explain-architecture-detail.md` gồm đúng các phần sau, theo thứ tự:
 
-**Đầu file** — link sang bản tổng quan; folder đã đọc; ngày viết; link tương đối tới các tài liệu đã dùng; câu "mọi `file:line` lấy từ code tại thời điểm viết"; mục lục.
+**Đầu file** — link sang bản tổng quan; folder đã đọc; ngày viết; link tương đối tới các tài liệu đã dùng; mục lục.
+
+Mỗi phần mở đầu bằng 1–2 câu tóm ý của phần đó, rồi mới vào chi tiết.
 
 **0. Bạn đã yêu cầu gì** — 3–7 gạch đầu dòng, lấy từ spec, plan, README. Không có tài liệu nào nói rõ thì suy từ code và ghi rõ là suy ra.
 
-**1. Hệ thống làm gì** — ai dùng, dùng để làm gì, nằm ở đâu trong hệ thống lớn hơn (gọi ai, ai gọi nó), các dịch vụ bên ngoài và vai trò của chúng. Kèm sơ đồ tổng thể.
+**1. Hệ thống làm gì** — một đoạn ngắn: ai dùng, dùng để làm gì, nằm ở đâu trong hệ thống lớn hơn (gọi ai, ai gọi nó), các dịch vụ bên ngoài và vai trò của chúng. Kèm sơ đồ tổng thể.
 
-**2. Tư duy thiết kế** — 3–7 nguyên tắc cốt lõi giải thích **vì sao code có hình dạng như hiện nay**. Rút từ các mẫu lặp lại mà bên đọc code báo về và cách các luồng được tổ chức — không dựng nguyên tắc từ một chỗ lẻ. Mỗi nguyên tắc một mục:
-- **Nguyên tắc** — một câu (vd "Server không giữ trạng thái: mọi thứ cần cho một lượt chat đều đi kèm request").
-- **Vì sao** — vấn đề nó giải quyết (từ tài liệu, comment, hoặc suy luận — ghi rõ nếu là suy luận).
-- **Thể hiện ở đâu** — 2–4 chỗ cụ thể (`file:line`).
-- **Cái giá** — điều trở nên khó hơn vì nguyên tắc này.
-- **Khi sửa code** — muốn thêm hoặc sửa tính năng thì phải tôn trọng điều gì.
+**2. Tư duy thiết kế** — 3–5 nguyên tắc cốt lõi giải thích **vì sao code có hình dạng như hiện nay**. Rút từ các mẫu lặp lại mà bên đọc code báo về và cách các luồng được tổ chức — không dựng nguyên tắc từ một chỗ lẻ. Mỗi nguyên tắc một đoạn ngắn (3–5 câu) trả lời: nguyên tắc là gì (vd "Server không giữ trạng thái: mọi thứ cần cho một lượt chat đều đi kèm request"), vì sao chọn, cái giá phải trả, và khi sửa code phải tôn trọng điều gì. Cuối đoạn ghi 1–2 chỗ thể hiện trong code (`file:line`). Lý do là suy luận thì ghi rõ.
 
-**3. Các module chính** — sơ đồ mermaid các module và chiều phụ thuộc, rồi mỗi module một mục `### 3.x <Tên theo việc làm>`: lo việc gì (2–4 câu); các file và folder; điểm vào chính (`file:line`); phụ thuộc vào ai, ai phụ thuộc vào nó; vì sao tách riêng (nếu thấy lý do).
+**3. Các module chính** — sơ đồ mermaid các module và chiều phụ thuộc, rồi mỗi module một mục `### 3.x <Tên theo việc làm>`: lo việc gì (2–3 câu); nằm ở folder nào; làm việc với module nào; vì sao tách riêng (nếu thấy lý do); điểm vào chính (`file:line`).
 
 **4. Các luồng nghiệp vụ chính** — mỗi tình huống sử dụng một mục `### 4.x`, cùng tên với bản tổng quan. Mỗi luồng:
 - Sơ đồ mermaid `sequenceDiagram`, người dùng là đối tượng đầu tiên, các bước đi qua module.
-- Các bước đánh số; mỗi bước: việc xảy ra bằng lời thường → module → hàm thực hiện (`file:line`).
-- Các nhánh: lỗi, hủy giữa chừng, đầu vào sai, hết thời gian, trường hợp đặc biệt — mỗi nhánh nói điều kiện và người dùng thấy gì.
+- Các bước đánh số, khoảng 4–8 bước chính (gộp các bước vặt). Mỗi bước một câu lời thường, ghi module ở đầu; `file:line` chỉ thêm ở bước quan trọng (chỗ quyết định, chỗ chuyển giữa module).
+- Các nhánh quan trọng (2–4): lỗi, không đủ quyền, hủy giữa chừng, đầu vào sai — mỗi nhánh một câu: khi nào xảy ra và người dùng thấy gì.
 
 Luồng khởi động, triển khai, chuyển dữ liệu gom vào mục "Luồng vận hành" ở cuối phần này.
 
-**5. Các logic chính** — mỗi quy tắc một mục `### 5.x`, đặt tên theo vấn đề ("Hai request ghi cùng lúc", "Người chưa đăng nhập gọi API", "Model trả lỗi giữa chừng"), không theo file. Mỗi mục: **Tình huống** (khi nào xảy ra) → **Xử lý** (điều kiện, thứ tự ưu tiên, con số như giới hạn, timeout, số lần thử lại; kèm `file:line`) → **Vì sao** → **Mặt bất lợi** (nếu có). Phủ đủ các nhóm có trong code: xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, cache và trạng thái, dọn dẹp tài nguyên.
+**5. Các logic chính** — những quy tắc người đọc cần biết để hiểu hành vi của hệ thống hoặc để sửa code an toàn; bỏ các kiểm tra vặt. Xếp theo nhóm có trong code: xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, cache và trạng thái, dọn dẹp tài nguyên. Mỗi quy tắc một mục `### 5.x`, đặt tên theo vấn đề ("Hai request ghi cùng lúc", "Người chưa đăng nhập gọi API"), không theo file; viết 3–5 câu: gặp tình huống gì → hệ thống xử lý thế nào (kèm con số cụ thể nếu có: giới hạn, timeout, số lần thử lại) → vì sao chọn cách này, mặt bất lợi nếu có. Một `file:line` ở cuối mục.
 
-**6. Chỗ code khác yêu cầu và điểm bất thường** — đối chiếu với tài liệu: mỗi điểm một dòng, khác gì, `file:line`. Thêm điểm bất thường: code không dùng, comment lệch code, giá trị viết cứng, chỗ có vẻ là bug, dữ liệu nhạy cảm bị lộ. Ghi rõ là quan sát khi đọc, chưa chạy thử (không chạy test hay app trừ khi người dùng yêu cầu). Không có gì thì ghi "Không thấy".
+**6. Chỗ code khác yêu cầu và điểm bất thường** — đối chiếu với tài liệu: mỗi điểm một dòng, khác gì, `file:line`. Thêm điểm bất thường đáng chú ý: chỗ có vẻ là bug, dữ liệu nhạy cảm bị lộ, comment lệch code, code không dùng, giá trị viết cứng — quan trọng nhất lên trước. Ghi rõ là quan sát khi đọc, chưa chạy thử (không chạy test hay app trừ khi người dùng yêu cầu). Không có gì thì ghi "Không thấy".
 
 **7. Nhiệm vụ các file và folder** — xếp theo module, cùng thứ tự phần 3:
 - Mỗi folder chính một dòng: chứa gì, thuộc module nào.
-- Mỗi module một bảng `| File | Làm gì | Hàm/lớp quan trọng |`: *làm gì* 1–2 câu; *hàm/lớp quan trọng* 1–5 cái, mỗi cái `tên` (`file:line`) — việc nó làm.
+- Mỗi module một bảng `| File | Làm gì |`: mỗi file 1 câu, kèm 1–3 hàm/lớp quan trọng nhất trong cùng ô (`tên` — việc nó làm). File nhỏ cùng loại (helper, kiểu dữ liệu, hằng số) gom thành một dòng.
 - Test, cấu hình, tài nguyên tĩnh: gom mỗi loại một dòng (vd "`test/` — 26 file, chạy bằng `npm test`").
 
 Đã có hai file cùng folder thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi). Không có `docs/` thì tạo.
 
 ### Bước 6: Tự kiểm tra
-- **Bản chi tiết:** lấy ngẫu nhiên 5 `file:line`, mở code xác nhận đúng chỗ. Mọi module ở phần 3 có mặt ở phần 7; mọi file code nằm trong một bảng ở phần 7. Phần 4 không có mục nào tên là endpoint hay tên hàm; phần 5 không có mục nào tên là tên file.
+- **Bản chi tiết:** lấy ngẫu nhiên 5 `file:line`, mở code xác nhận đúng chỗ. Mọi module ở phần 3 có mặt ở phần 7; mọi file code đều có chỗ ở phần 7 (riêng hoặc trong một dòng gom). Phần 4 không có mục nào tên là endpoint hay tên hàm; phần 5 không có mục nào tên là tên file. Đọc lướt từng phần: câu nào dày tên kỹ thuật mà thiếu lời giải thích thì viết lại.
 - **Bản tổng quan:** không có `file:line`, tên hàm hay tên file; module và luồng khớp bản chi tiết; người chưa biết code đọc mà không phải dừng lại tra từ.
 - **Cả hai:** từ chuyên môn nào xuất hiện lần đầu mà chưa giải thích thì giải thích ngay tại đó.
 
@@ -105,10 +102,13 @@ Luồng khởi động, triển khai, chuyển dữ liệu gom vào mục "Luồ
 Ngắn: link hai file, số module và số luồng, 2–3 điều đáng đọc kỹ nhất (nguyên tắc thiết kế hoặc logic quan trọng), các điểm bất thường quan trọng nhất.
 
 ## Cách viết
-- Tiếng Việt (trừ khi người dùng yêu cầu khác), gọi người đọc là "bạn", câu ngắn.
-- Việc xảy ra trước bằng lời thường, tên kỹ thuật và `file:line` sau.
-- Cụ thể: "thử lại 3 lần, mỗi lần chờ gấp đôi, bắt đầu 500ms (`retry.ts:12`)", không phải "có cơ chế thử lại".
-- **Độ dài:** bản tổng quan ngắn, chỉ giữ điều quan trọng nhất. Bản chi tiết không giới hạn — chi tiết nghĩa là nhiều sự thật kiểm chứng được (bước, điều kiện, con số, `file:line`), không phải nhiều lời.
+Cả hai bản viết cho **người đọc dễ hiểu**, bản chi tiết chỉ khác là đầy đủ hơn chứ không khó đọc hơn.
+- Tiếng Việt (trừ khi người dùng yêu cầu khác), gọi người đọc là "bạn", câu ngắn, mỗi câu một ý.
+- Kể việc xảy ra bằng lời thường trước; tên hàm, tên file và `file:line` để sau, gọn trong ngoặc, chỉ ở chỗ cần.
+- Thuật ngữ nào xuất hiện lần đầu thì giải thích ngay bằng một cụm ngắn.
+- Cụ thể: "thử lại 3 lần, mỗi lần chờ gấp đôi" chứ không phải "có cơ chế thử lại".
+- Chỉ giữ điều giúp người đọc hiểu hệ thống; gộp ý trùng; bỏ chi tiết vặt.
+- **Độ dài:** bản tổng quan ngắn, chỉ giữ điều quan trọng nhất. Bản chi tiết không giới hạn số dòng — dự án lớn thì dài theo — nhưng mỗi mục giữ gọn như hướng dẫn ở trên.
 
 **Ví dụ cùng một ý ở hai bản:**
 

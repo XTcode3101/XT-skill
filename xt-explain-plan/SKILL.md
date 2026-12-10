@@ -46,19 +46,21 @@ File gồm đúng các phần sau, theo thứ tự:
 
 **Đầu file** — link tương đối tới plan và spec; câu "khi khác nhau thì plan và spec là bản đúng"; tình trạng (chưa làm / đang làm / đã làm).
 
+Mỗi phần mở đầu bằng 1–2 câu tóm ý.
+
 **0. Bạn đã yêu cầu gì** — 3–5 gạch đầu dòng, mỗi dòng một yêu cầu chính.
 
 **1. Hệ thống làm gì** — 2–4 câu lời thường: làm xong thì ai dùng, dùng để làm gì, khác bây giờ chỗ nào.
 
-**2. Tư duy thiết kế** — 2–5 nguyên tắc cốt lõi mà plan dựa vào, mỗi cái 1–3 câu: nguyên tắc là gì, vì sao chọn, đánh đổi gì. Plan nhỏ chỉ sửa một chỗ mà không có nguyên tắc nào đáng nói thì bỏ phần này.
+**2. Tư duy thiết kế** — 2–4 nguyên tắc cốt lõi mà plan dựa vào, mỗi cái 1–2 câu: nguyên tắc là gì, vì sao chọn, đánh đổi gì. Plan nhỏ chỉ sửa một chỗ mà không có nguyên tắc nào đáng nói thì bỏ phần này.
 
 **3. Các module chính** — sơ đồ mermaid `flowchart` khoảng 8 khối trở xuống, nhãn bằng lời thường; đánh dấu module mới, module bị sửa, module giữ nguyên. Dưới sơ đồ, mỗi module một gạch đầu dòng: *lo việc gì* (một câu), *vì sao agent tách riêng* (nếu không hiển nhiên). Gọi module theo việc nó làm ("Kho ghi nhớ"), không theo tên file.
 
 **4. Các luồng nghiệp vụ chính** — mỗi tình huống sử dụng một mục nhỏ, đặt tên theo việc người dùng làm ("Gửi tin nhắn", "Mất mạng rồi kết nối lại"), không theo endpoint hay hàm. Mỗi luồng:
-- Lời kể "bạn làm A → hệ thống làm B → bạn thấy C", ghi rõ **đi qua module nào theo thứ tự nào**, kể cả nhánh lỗi quan trọng nhất.
+- Lời kể 3–6 câu "bạn làm A → hệ thống làm B → bạn thấy C", ghi rõ **đi qua module nào theo thứ tự nào**, kể cả nhánh lỗi quan trọng nhất.
 - Sơ đồ mermaid `sequenceDiagram` (người dùng là đối tượng đầu tiên) cho luồng nhiều bước; luồng ngắn hoặc luồng vận hành (chuyển dữ liệu, cài đặt) chỉ cần lời kể.
 
-**5. Các logic chính** — mỗi quy tắc agent tự đặt một mục nhỏ, đặt tên theo vấn đề ("Hai người cùng sửa một lúc", "Người chưa đăng nhập gọi API", "Vượt giới hạn 50 ghi nhớ"). Mỗi mục: *tình huống* → *hệ thống xử lý thế nào* → *vì sao chọn cách này* → *mặt bất lợi* (nếu có). Rà đủ các nhóm plan có đụng tới: xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, dữ liệu cũ và chuyển đổi.
+**5. Các logic chính** — mỗi quy tắc agent tự đặt một mục nhỏ, đặt tên theo vấn đề ("Hai người cùng sửa một lúc", "Người chưa đăng nhập gọi API", "Vượt giới hạn 50 ghi nhớ"). Mỗi mục 2–4 câu: gặp tình huống gì → hệ thống xử lý thế nào → vì sao chọn cách này, mặt bất lợi nếu có. Chỉ giữ quy tắc người duyệt cần biết, bỏ kiểm tra vặt. Rà các nhóm plan có đụng tới: xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, dữ liệu cũ và chuyển đổi.
 
 **6. Chỗ agent làm khác hoặc làm thêm so với yêu cầu** — mỗi điểm một dòng: làm gì, vì sao. Thêm các mâu thuẫn hoặc chỗ thiếu trong plan/spec. Không có thì ghi "Không có".
 
@@ -72,8 +74,9 @@ File gồm đúng các phần sau, theo thứ tự:
 Ngắn: link file, 1–2 quyết định của agent đáng đọc kỹ nhất, và vấn đề trong plan (nếu có).
 
 ## Cách viết
+Viết cho **người đọc dễ hiểu**, như giải thích cho người duyệt chưa đọc plan.
 - Tiếng Việt (trừ khi người dùng yêu cầu khác), gọi người đọc là "bạn", câu ngắn, mỗi câu một ý.
-- Việc xảy ra trước, tên kỹ thuật sau.
+- Việc xảy ra trước, tên kỹ thuật sau. Thuật ngữ xuất hiện lần đầu thì giải thích ngay bằng một cụm ngắn.
 - Cụ thể. "Tăng bảo mật" không giúp ai hiểu; "người chỉ có mật khẩu chat thì không mở được trang quản trị" thì có.
 - Nói cả mặt bất lợi: thứ gì mất, thứ gì phải làm tay.
 - **Độ dài:** không giới hạn — dự án lớn thì dài theo. Ngắn gọn nghĩa là mỗi câu giúp người đọc hiểu agent sắp làm gì và ý trùng được gộp; không có nghĩa là cắt bớt module, luồng hay quy tắc quan trọng.
