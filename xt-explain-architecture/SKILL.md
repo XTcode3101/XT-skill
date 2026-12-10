@@ -1,6 +1,6 @@
 ---
 name: xt-explain-architecture
-description: 'Use when người dùng gọi "xt-explain-architecture", vừa code xong và muốn hiểu agent đã làm gì, cần tài liệu kiến trúc chi tiết từ code thật, hỏi "hệ thống này chạy thế nào", "mỗi file làm gì", "agent đã code những gì", hoặc cần file explain-architecture.md.'
+description: 'Dùng khi người dùng gọi "xt-explain-architecture", vừa code xong và muốn hiểu agent đã làm gì, cần tài liệu kiến trúc chi tiết từ code thật, hỏi "hệ thống này chạy thế nào", "mỗi file làm gì", "agent đã code những gì", hoặc cần file explain-architecture.md.'
 ---
 
 # XT Explain Architecture — Agent đã làm gì

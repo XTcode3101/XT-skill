@@ -1,6 +1,6 @@
 ---
 name: xt-research
-description: 'Use when người dùng gọi "xt-research", muốn tìm tài liệu tham khảo chất lượng cho một chủ đề kỹ thuật, nói "tìm tài liệu", "gom link học", "nên đọc gì để học X", hoặc cần file resource.md.'
+description: 'Dùng khi người dùng gọi "xt-research", muốn tìm tài liệu tham khảo chất lượng cho một chủ đề kỹ thuật, nói "tìm tài liệu", "gom link học", "nên đọc gì để học X", hoặc cần file resource.md.'
 ---
 
 # XT Research — Thu thập & Chọn lọc Tài liệu Chuẩn (`resource.md`)

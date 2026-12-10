@@ -1,6 +1,6 @@
 ---
 name: xt-news
-description: 'Use when người dùng gọi "xt-news", muốn đọc tin công nghệ, hỏi "hôm nay có tin IT/AI gì", "điểm tin tuần này / tháng này", hoặc cần file news-yy-mm-dd.md.'
+description: 'Dùng khi người dùng gọi "xt-news", muốn đọc tin công nghệ, hỏi "hôm nay có tin IT/AI gì", "điểm tin tuần này / tháng này", hoặc cần file news-yy-mm-dd.md.'
 ---
 
 # XT News — Tổng hợp Bản tin Công nghệ IT & AI (`news-yy-mm-dd.md`)

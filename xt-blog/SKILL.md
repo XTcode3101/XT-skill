@@ -1,6 +1,6 @@
 ---
 name: xt-blog
-description: 'Use when người dùng gọi "xt-blog", muốn biến report.md hoặc một file ghi chú markdown thành bài blog công nghệ, nói "viết blog từ report", "chuyển report thành bài blog", hoặc cần file blog.md.'
+description: 'Dùng khi người dùng gọi "xt-blog", muốn biến report.md hoặc một file ghi chú markdown thành bài blog công nghệ, nói "viết blog từ report", "chuyển report thành bài blog", hoặc cần file blog.md.'
 ---
 
 # XT Blog — Biến Report Kỹ thuật thành Blog Công nghệ (`blog.md`)

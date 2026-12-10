@@ -1,6 +1,6 @@
 ---
 name: xt-standard-note
-description: 'Use when người dùng gọi "xt-standard-note", hỏi "note của tôi ổn không", muốn chuẩn hóa, sửa lỗi, làm rõ NOTE.md hoặc một file note học tập, note nhiệm vụ, note họp.'
+description: 'Dùng khi người dùng gọi "xt-standard-note", hỏi "note của tôi ổn không", muốn chuẩn hóa, sửa lỗi, làm rõ NOTE.md hoặc một file note học tập, note nhiệm vụ, note họp.'
 ---
 
 # XT Standard Note — Chuẩn hóa Ghi chú (`NOTE.md`)

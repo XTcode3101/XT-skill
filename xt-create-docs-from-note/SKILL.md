@@ -1,6 +1,6 @@
 ---
 name: xt-create-docs-from-note
-description: 'Use when người dùng gọi "xt-create-docs-from-note", muốn chuyển NOTE.md hoặc file ghi chú học tập thành tài liệu song ngữ Việt và Anh, hoặc cần file <chủ-đề>-docs-vi.md và <chủ-đề>-docs-en.md.'
+description: 'Dùng khi người dùng gọi "xt-create-docs-from-note", muốn chuyển NOTE.md hoặc file ghi chú học tập thành tài liệu song ngữ Việt và Anh, hoặc cần file <chủ-đề>-docs-vi.md và <chủ-đề>-docs-en.md.'
 ---
 
 # XT Create Docs From Note — Chuyển Note Học tập thành Tài liệu Song ngữ (`-vi.md` & `-en.md`)

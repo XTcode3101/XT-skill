@@ -1,6 +1,6 @@
 ---
 name: xt-report
-description: 'Use when người dùng gọi "xt-report", đưa resource.md, danh sách link, docs hoặc repo GitHub và muốn có báo cáo học tập kỹ thuật, nói "tổng hợp kiến thức", "viết report", hoặc cần file report.md.'
+description: 'Dùng khi người dùng gọi "xt-report", đưa resource.md, danh sách link, docs hoặc repo GitHub và muốn có báo cáo học tập kỹ thuật, nói "tổng hợp kiến thức", "viết report", hoặc cần file report.md.'
 ---
 
 # XT Report — Tổng hợp Báo cáo Học tập Kỹ thuật (`report.md`)

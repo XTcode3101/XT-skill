@@ -1,6 +1,6 @@
 ---
 name: xt-agent-teach
-description: 'Use when người dùng gọi "xt-agent-teach", muốn tạo hoặc cập nhật AGENTS.md cho thư mục học tập đã có report.md và resource.md, hoặc hỏi thắc mắc, nhờ giải thích sâu, nhờ debug trong lúc học một chủ đề.'
+description: 'Dùng khi người dùng gọi "xt-agent-teach", muốn tạo hoặc cập nhật AGENTS.md cho thư mục học tập đã có report.md và resource.md, hoặc hỏi thắc mắc, nhờ giải thích sâu, nhờ debug trong lúc học một chủ đề.'
 ---
 
 # XT Agent Teach — Tạo `AGENTS.md` & Trợ giảng Kỹ thuật từ `report.md` + `resource.md`

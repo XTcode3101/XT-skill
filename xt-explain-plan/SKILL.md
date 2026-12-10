@@ -1,6 +1,6 @@
 ---
 name: xt-explain-plan
-description: 'Use when người dùng gọi "xt-explain-plan", muốn hiểu agent sắp làm gì trước khi code, nói "plan/spec khó đọc", "giải thích plan cho dễ hiểu", "bạn sẽ làm những gì", "logic của plan là gì", hoặc cần file explain-plan.md trước khi duyệt plan.'
+description: 'Dùng khi người dùng gọi "xt-explain-plan", muốn hiểu agent sắp làm gì trước khi code, nói "plan/spec khó đọc", "giải thích plan cho dễ hiểu", "bạn sẽ làm những gì", "logic của plan là gì", hoặc cần file explain-plan.md trước khi duyệt plan.'
 ---
 
 # XT Explain Plan — Agent sắp làm gì
