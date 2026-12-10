@@ -21,28 +21,29 @@ Tự làm, nhanh: xem cây thư mục, điểm vào (main, server, router, CLI),
 
 Liệt kê luôn **danh sách luồng nghiệp vụ dự kiến** từ route, màn hình, lệnh CLI, spec. Người dùng cuối luôn là đối tượng đầu tiên của luồng, kể cả khi họ đi qua hệ thống trung gian; thao tác của admin cũng là luồng người dùng (người dùng là admin).
 
-### Bước 3: Đọc sâu — một mình hay song song
-**Mặc định tự đọc hết.** Không chia cũng được; chỉ chia khi đọc song song thật sự hiệu quả hơn. Chia quá vụn thì chậm hơn tự đọc (tốn công giao việc, gộp, kiểm tra lại) và mất khả năng nối luồng giữa các module.
+### Bước 3: Đọc sâu bằng subagent đọc code
+**Mặc định giao cho một subagent `code-explorer` đọc toàn bộ code** (không có thì `Explore` hoặc `general-purpose`), lời dặn lấy từ `module-reader-prompt.md` với "lô" là toàn bộ các module. Agent chính không đọc dàn trải để giữ đầu óc cho việc kiểm tra và viết; trong lúc chờ, agent chính tự đọc phần "keo" (điểm vào, router, cấu hình, chỗ khởi tạo và nối các module) — xương sống để ghép các luồng nghiệp vụ.
+
+**Chỉ chia thành nhiều subagent song song khi thật sự hiệu quả hơn.** Chia quá vụn thì chậm hơn (tốn công giao việc, gộp, kiểm tra lại) và mất khả năng nối luồng giữa các module.
 
 Chia khi **cả hai** điều sau đúng (dựa vào bản đồ module và kích thước ở Bước 2):
-1. Tự đọc hết sẽ quá dài hoặc quá nặng để giữ trọn trong đầu.
+1. Một subagent đọc hết sẽ quá dài hoặc quá nặng để giữ trọn trong đầu.
 2. Code tách được thành vài phần **hiểu được độc lập** — mỗi phần lo một việc riêng, đủ lớn để đáng một agent, và chỉ gọi sang phần khác qua vài điểm nối rõ ràng (vd backend/frontend, các service riêng, các package riêng).
 
 Không chia khi: các module gọi chéo nhau dày đặc, luồng nào cũng chạy xuyên qua gần hết code, hoặc mỗi phần quá nhỏ — lúc đó agent nào cũng phải đọc lan sang phần khác, chia chỉ thêm việc.
 
 **Cách chia lô (khi đã quyết chia):**
 - Mỗi lô là **trọn một hoặc vài module liền nhau** — module hay gọi nhau thì cho chung lô. Module quá lớn thì cắt theo thư mục con. Ít lô mà mỗi lô đủ lớn tốt hơn nhiều lô vụn.
-- **Agent chính tự đọc phần "keo"**: điểm vào, router, cấu hình, chỗ khởi tạo và nối các module. Phần này không giao cho ai, vì nó là xương sống của các luồng nghiệp vụ. Đọc trong lúc chờ các lô chạy.
-- Giao tất cả các lô trong **một lượt** để chạy cùng lúc, dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpose`). Lời dặn lấy từ `module-reader-prompt.md` trong thư mục skill này: điền các module và file của lô, mô tả 1 dòng các module khác, danh sách luồng dự kiến ở Bước 2.
-- Subagent trả về **dữ kiện gọn theo mẫu** (không viết văn), để agent chính gộp nhanh.
+- Phần "keo" vẫn do agent chính tự đọc, không giao cho lô nào.
+- Giao tất cả các lô trong **một lượt** để chạy cùng lúc. Lời dặn lấy từ `module-reader-prompt.md`: điền các module và file của lô, mô tả 1 dòng các module khác, danh sách luồng dự kiến ở Bước 2.
 
-Không gọi được subagent → tự đọc lần lượt từng lô theo đúng các phần trong `module-reader-prompt.md`.
+Subagent trả về **dữ kiện gọn theo mẫu** (không viết văn), để agent chính gộp nhanh. Không gọi được subagent → agent chính tự đọc theo đúng các phần trong `module-reader-prompt.md`.
 
-**Sau khi các lô trả về:**
-  - Với kết quả của **từng** agent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên → tự đọc lại cả lô đó.
+**Sau khi subagent trả về:**
+  - Với kết quả của **từng** agent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên → tự đọc lại phần code agent đó phụ trách.
   - Ý nào thiếu `file:line` → tự kiểm tra trong code, không kiểm được thì bỏ.
   - Mở code kiểm tra lại mọi ý sẽ đưa vào mục 4 (logic) và các điểm bất thường.
-  - Luồng nghiệp vụ đi qua nhiều lô → ghép các mảnh của từng lô vào xương sống "keo" đã tự đọc; chỗ nào còn hở thì đọc thêm code ở đó.
+  - Luồng nghiệp vụ đi qua nhiều module hoặc nhiều lô → ghép các mảnh của từng lô vào xương sống "keo" đã tự đọc; chỗ nào còn hở thì đọc thêm code ở đó.
 
 ### Bước 4: Viết `docs/explain-architecture.md`
 Không có `docs/` thì tạo. Đã có file: phạm vi trùng thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi); phạm vi khác thì tạo `explain-architecture-<phạm-vi>.md`.

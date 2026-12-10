@@ -1,6 +1,6 @@
 # Mẫu lời dặn cho subagent đọc một lô code
 
-Chỉ dùng khi SKILL.md bảo chia lô. Điền các chỗ `<...>` rồi gửi cho subagent `code-explorer`, mỗi lô một agent.
+Điền các chỗ `<...>` rồi gửi cho subagent `code-explorer`. Mặc định chỉ có một lô gồm toàn bộ module; khi SKILL.md quyết chia thì mỗi lô một agent.
 
 ---
 
