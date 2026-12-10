@@ -13,10 +13,10 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của bản này n�
 
 | Ai | Làm gì |
 |---|---|
-| **Subagent đọc code** (`code-explorer`; không có thì `Explore` hoặc `general-purpose`) | Đọc sâu từng file, trả về dữ kiện gọn kèm `file:line` theo mẫu `module-reader-prompt.md`. |
-| **Agent chính** | Lập bản đồ, tự đọc phần "keo" nối các module, kiểm tra kết quả của subagent, ghép luồng, viết tài liệu. |
+| **Subagent đọc code** (`code-explorer`; không có thì `Explore` hoặc `general-purpose`) | Đọc toàn bộ code, kể cả phần "keo" nối các module (điểm vào, router, cấu hình, khởi tạo); trả về dữ kiện gọn kèm `file:line` theo mẫu `module-reader-prompt.md`. |
+| **Agent chính** | **Chỉ điều phối:** lập bản đồ sơ bộ, giao việc, kiểm tra chéo kết quả, hỏi lại subagent chỗ còn hở, rồi viết tài liệu từ dữ kiện nhận được. |
 
-Agent chính không tự đọc dàn trải toàn bộ code: việc đó giao cho subagent, để agent chính giữ sức cho kiểm tra và viết. Không gọi được subagent thì agent chính tự đọc, theo đúng các phần trong `module-reader-prompt.md`.
+Agent chính không tự đọc code dàn trải; chỉ mở code để kiểm tra chéo vài `file:line`. Không gọi được subagent thì agent chính tự đọc, theo đúng các phần trong `module-reader-prompt.md`.
 
 ## Quy trình
 
@@ -25,8 +25,8 @@ Agent chính không tự đọc dàn trải toàn bộ code: việc đó giao ch
 - Tìm nguồn so sánh: `docs/explain-plan.md`, spec, plan (`docs/superpowers/specs|plans/`). Nhiều spec qua nhiều đợt thì lấy các spec còn hiệu lực, bỏ spec đã bị thay. Không có nguồn nào thì mục 0 suy từ README hoặc hội thoại, ghi rõ là suy ra.
 - Không đọc file bí mật (`.env`, khóa, token); chỉ ghi là có tồn tại.
 
-### Bước 2: Lập bản đồ (agent chính, làm nhanh)
-- Xem cây thư mục, điểm vào (main, server, router, CLI), file cấu hình build, README.
+### Bước 2: Lập bản đồ sơ bộ (agent chính, làm nhanh — chỉ đủ để giao việc)
+- Xem cây thư mục, tên các điểm vào (main, server, router, CLI), file cấu hình build, README. Không đọc sâu nội dung code.
 - Chia code thành **module theo trách nhiệm**, không nhất thiết theo thư mục. File nằm giữa hai module thì xếp vào module gọi nó nhiều nhất.
 - Ghi lại: file của từng module, kích thước (đếm bằng lệnh, không tính test, file sinh tự động, thư viện, build), và module nào gọi module nào.
 - Liệt kê **các luồng nghiệp vụ dự kiến** từ route, màn hình, lệnh CLI, spec. Người dùng cuối luôn là đối tượng đầu tiên của luồng, kể cả khi họ đi qua hệ thống trung gian. Thao tác của admin cũng là luồng người dùng.
@@ -40,15 +40,12 @@ Agent chính không tự đọc dàn trải toàn bộ code: việc đó giao ch
 
 Không chia khi các module gọi chéo nhau dày đặc, khi luồng nào cũng chạy xuyên qua gần hết code, hoặc khi mỗi phần quá nhỏ. Lúc đó agent nào cũng phải đọc lan sang phần khác; chia chỉ thêm công giao việc, gộp và kiểm tra.
 
-Khi chia: mỗi phần là trọn một hoặc vài module hay gọi nhau; module quá lớn thì cắt theo thư mục con; ít phần mà mỗi phần đủ lớn tốt hơn nhiều phần vụn. Giao tất cả trong **một lượt** để chạy cùng lúc.
+Khi chia: mỗi phần là trọn một hoặc vài module hay gọi nhau; module quá lớn thì cắt theo thư mục con; ít phần mà mỗi phần đủ lớn tốt hơn nhiều phần vụn. **Phần "keo" giao cho một subagent riêng** (hoặc gộp vào phần chứa điểm vào chính), kèm nhiệm vụ kể các luồng nghiệp vụ xuyên module ở mức "đi qua module nào, theo thứ tự nào". Giao tất cả trong **một lượt** để chạy cùng lúc.
 
-**Trong lúc chờ**, agent chính tự đọc phần "keo": điểm vào, router, cấu hình, chỗ khởi tạo và nối các module. Đây là xương sống để ghép các luồng nghiệp vụ, không giao cho subagent.
-
-### Bước 4: Kiểm tra và ghép (agent chính)
-- Với kết quả của **từng** subagent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên thì tự đọc lại phần code subagent đó phụ trách.
-- Ý nào thiếu `file:line`: tự kiểm trong code, không kiểm được thì bỏ.
-- Mở code kiểm lại mọi ý sẽ đưa vào mục 4 (logic) và mục 5 (điểm bất thường).
-- Ghép các mảnh luồng vào xương sống "keo". Chỗ nào còn hở thì đọc thêm code ở đó.
+### Bước 4: Kiểm tra chéo và hỏi lại (agent chính)
+- Với kết quả của **từng** subagent, mở code kiểm 3 `file:line` bất kỳ. Sai từ 1 cái trở lên thì giao lại phần đó (cho chính subagent ấy kèm chỗ sai, hoặc subagent mới).
+- Ý nào thiếu `file:line`, hoặc ý sẽ đưa vào mục 4 (logic) và mục 5 (điểm bất thường) mà nghe chưa chắc: gửi lại subagent để xác minh, không kiểm được thì bỏ.
+- Ghép các mảnh luồng theo khung xuyên module. Chỗ nào còn hở (bước nối giữa hai module chưa ai kể) thì hỏi lại subagent phụ trách, gom các câu hỏi vào một lượt.
 
 ### Bước 5: Viết `docs/explain-architecture.md`
 Không có `docs/` thì tạo. Đã có file: cùng phạm vi thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi); khác phạm vi thì tạo `explain-architecture-<phạm-vi>.md`.

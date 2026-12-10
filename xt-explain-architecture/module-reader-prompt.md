@@ -16,6 +16,8 @@ Bạn đọc code trong dự án `<đường dẫn dự án>` để giúp viết
 
 Đọc hết các file trong phần của bạn. Code ngoài phần chỉ đọc ở chỗ nối trực tiếp.
 
+<Nếu bạn phụ trách phần "keo" hoặc toàn bộ code, giữ đoạn này:> Bạn phụ trách cả phần "keo" (điểm vào, router, cấu hình, khởi tạo và nối các module). Ngoài các phần dưới, trả thêm **khung luồng xuyên module**: với mỗi luồng nghiệp vụ, các module nó đi qua theo thứ tự, kèm hàm chuyển giao giữa hai module (`file:line`).
+
 **Trả về dữ kiện gọn, đúng các phần sau, cho từng module. Mọi ý kèm `file:line`.** Ý nào không chỉ ra được `file:line` thì bỏ. Số dòng tính **riêng trong từng file** (dòng 1 là dòng đầu file đó), lấy từ công cụ đọc file, không ước lượng.
 
 1. **Trách nhiệm** — 2–4 câu: module lo việc gì.
