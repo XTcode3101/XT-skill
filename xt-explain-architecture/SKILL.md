@@ -17,20 +17,21 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của bản này n�
 - Không đọc file bí mật (`.env`, khóa, token); chỉ ghi là có tồn tại.
 
 ### Bước 2: Lập bản đồ module
-Tự làm, nhanh: xem cây thư mục, điểm vào (main, server, router, CLI), file cấu hình build, README. Chia code thành các **module theo trách nhiệm** (không nhất thiết theo thư mục); file nằm giữa hai module thì xếp vào module gọi nó nhiều nhất. Đo kích thước bằng lệnh (không ước lượng): **số file code và tổng số dòng code** — không tính test, file sinh tự động, `node_modules`, `dist`, `build`, `.venv`; prompt/markdown/skill là tài nguyên, không phải code. Ghi luôn số dòng của từng module.
+Tự làm, nhanh: xem cây thư mục, điểm vào (main, server, router, CLI), file cấu hình build, README. Chia code thành các **module theo trách nhiệm** (không nhất thiết theo thư mục); file nằm giữa hai module thì xếp vào module gọi nó nhiều nhất. Xem kích thước bằng lệnh: số file code và số dòng của từng module — không tính test, file sinh tự động, `node_modules`, `dist`, `build`, `.venv`; prompt/markdown/skill là tài nguyên, không phải code. Ghi chú luôn module nào gọi module nào, để Bước 3 biết code có tách độc lập được không.
 
 Liệt kê luôn **danh sách luồng nghiệp vụ dự kiến** từ route, màn hình, lệnh CLI, spec. Người dùng cuối luôn là đối tượng đầu tiên của luồng, kể cả khi họ đi qua hệ thống trung gian; thao tác của admin cũng là luồng người dùng (người dùng là admin).
 
 ### Bước 3: Đọc sâu — một mình hay song song
-Chia việc chỉ có lợi khi một agent đọc không nổi. Chia quá nhỏ thì chậm hơn tự đọc (tốn công giao việc, gộp, kiểm tra lại) và mất khả năng nối luồng giữa các module. Quyết định theo **kích thước đo ở Bước 2**, không theo số module:
+**Mặc định tự đọc hết.** Không chia cũng được; chỉ chia khi đọc song song thật sự hiệu quả hơn. Chia quá vụn thì chậm hơn tự đọc (tốn công giao việc, gộp, kiểm tra lại) và mất khả năng nối luồng giữa các module.
 
-| Kích thước code | Cách đọc |
-|---|---|
-| ≤ ~60 file **và** ≤ ~10.000 dòng | **Tự đọc hết**, không dùng subagent. |
-| Lớn hơn | **Chia lô**: số agent = tổng dòng ÷ ~6.000, làm tròn lên, tối đa 5. |
+Chia khi **cả hai** điều sau đúng (dựa vào bản đồ module và kích thước ở Bước 2):
+1. Tự đọc hết sẽ quá dài hoặc quá nặng để giữ trọn trong đầu.
+2. Code tách được thành vài phần **hiểu được độc lập** — mỗi phần lo một việc riêng, đủ lớn để đáng một agent, và chỉ gọi sang phần khác qua vài điểm nối rõ ràng (vd backend/frontend, các service riêng, các package riêng).
 
-**Cách chia lô:**
-- Mỗi lô ~4.000–8.000 dòng (~15–40 file), gồm **trọn một hoặc vài module liền nhau** — module hay gọi nhau thì cho chung lô. Module quá lớn thì cắt theo thư mục con.
+Không chia khi: các module gọi chéo nhau dày đặc, luồng nào cũng chạy xuyên qua gần hết code, hoặc mỗi phần quá nhỏ — lúc đó agent nào cũng phải đọc lan sang phần khác, chia chỉ thêm việc.
+
+**Cách chia lô (khi đã quyết chia):**
+- Mỗi lô là **trọn một hoặc vài module liền nhau** — module hay gọi nhau thì cho chung lô. Module quá lớn thì cắt theo thư mục con. Ít lô mà mỗi lô đủ lớn tốt hơn nhiều lô vụn.
 - **Agent chính tự đọc phần "keo"**: điểm vào, router, cấu hình, chỗ khởi tạo và nối các module. Phần này không giao cho ai, vì nó là xương sống của các luồng nghiệp vụ. Đọc trong lúc chờ các lô chạy.
 - Giao tất cả các lô trong **một lượt** để chạy cùng lúc, dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpose`). Lời dặn lấy từ `module-reader-prompt.md` trong thư mục skill này: điền các module và file của lô, mô tả 1 dòng các module khác, danh sách luồng dự kiến ở Bước 2.
 - Subagent trả về **dữ kiện gọn theo mẫu** (không viết văn), để agent chính gộp nhanh.

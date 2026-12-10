@@ -20,16 +20,15 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của bản này n�
 - Plan đã được làm một phần hoặc toàn bộ: ghi tình trạng ở đầu file, vẫn giải thích theo plan; chỗ code thật khác plan ghi ở mục 5. Muốn giải thích theo code thì gợi ý người dùng chạy `xt-explain-architecture`.
 
 ### Bước 2: Đọc — một mình hay song song
-Đếm số dòng spec + plan bằng lệnh. Chia việc chỉ có lợi khi một agent đọc không nổi; chia nhỏ hơn thì chậm hơn tự đọc và dễ mất mạch giữa các phần.
+**Mặc định tự đọc hết.** Không chia cũng được; chỉ chia khi đọc song song thật sự hiệu quả hơn. Chia khi **cả hai** điều sau đúng:
+1. Tự đọc hết sẽ quá dài hoặc quá nặng để giữ trọn trong đầu (vd nhiều plan lớn cùng lúc).
+2. Tài liệu tách được thành các khúc **hiểu được độc lập** — mỗi khúc lo một phần riêng, ít tham chiếu chéo sang khúc khác.
 
-| Tổng spec + plan | Cách đọc |
-|---|---|
-| ≤ ~2.500 dòng | **Tự đọc hết**, không dùng subagent. |
-| Lớn hơn | **Chia theo khúc plan** như dưới. |
+Không chia khi: các task móc nối chặt vào nhau (task sau dựa trên chi tiết task trước), hoặc khúc nào cũng phải đọc lại spec/plan khác mới hiểu — lúc đó chia chỉ tốn thêm công giao việc và gộp. Đừng chia theo góc nhìn (module / luồng / logic), vì agent nào cũng phải đọc lại toàn bộ.
 
-**Cách chia:**
+**Cách chia (khi đã quyết chia):**
 - **Agent chính tự đọc spec** (phần liên quan) — spec mang ý đồ và yêu cầu, cần nắm trọn.
-- Plan cắt thành các khúc ~1.000–1.500 dòng, **cắt ở ranh giới task** (không cắt giữa task); nhiều plan thì mỗi plan một khúc. Tối đa 4 subagent (`Explore` hoặc `general-purpose`), giao trong một lượt.
+- Cắt plan **ở ranh giới task**, mỗi khúc là một nhóm task cùng lo một phần; nhiều plan độc lập thì mỗi plan một khúc. Ít khúc mà mỗi khúc đủ lớn tốt hơn nhiều khúc vụn. Dùng subagent `Explore` hoặc `general-purpose`, giao tất cả trong một lượt.
 - Mỗi subagent đọc khúc của mình và trả về dữ kiện gọn, mỗi ý kèm số task: (a) module/thành phần được tạo hoặc sửa và việc của nó; (b) hành vi người dùng thấy được; (c) quy tắc, con số, xử lý lỗi/xung đột mà plan đặt ra; (d) chỗ plan khác hoặc vượt spec. Không chép tên hàm, đường dẫn, code.
 - Agent chính gộp, đối chiếu với spec, rồi tự viết.
 

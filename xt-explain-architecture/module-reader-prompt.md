@@ -6,7 +6,7 @@ Chỉ dùng khi SKILL.md bảo chia lô. Điền các chỗ `<...>` rồi gửi 
 
 Bạn đọc code của **một lô module** trong dự án `<đường dẫn dự án>` để giúp viết tài liệu kiến trúc. Chỉ đọc, không sửa file nào. Không đọc `.env` hay file chứa khóa/token.
 
-**Lô của bạn** (~`<số dòng>` dòng):
+**Lô của bạn**:
 - `<tên module 1>` — `<1 câu: lo việc gì>` — `<file/thư mục>`
 - `<tên module 2>` — ...
 
