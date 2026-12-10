@@ -1,9 +1,9 @@
 ---
-name: thuan-research
-description: Tìm kiếm, chấm điểm và chọn lọc tài liệu kỹ thuật trên mạng hoặc cục bộ về một chủ đề theo thứ tự ưu tiên (Web/Docs chính thống → README & mã nguồn GitHub → Blog kỹ thuật uy tín), lưu thành file resource.md. Dùng khi người dùng gọi "thuan-research", yêu cầu tìm tài liệu tham khảo chọn lọc, gom link học tập, hoặc lập file resource.md cho một chủ đề.
+name: xt-research
+description: Tìm kiếm, chấm điểm và chọn lọc tài liệu kỹ thuật trên mạng hoặc cục bộ về một chủ đề theo thứ tự ưu tiên (Web/Docs chính thống → README & mã nguồn GitHub → Blog kỹ thuật uy tín), lưu thành file resource.md. Dùng khi người dùng gọi "xt-research", yêu cầu tìm tài liệu tham khảo chọn lọc, gom link học tập, hoặc lập file resource.md cho một chủ đề.
 ---
 
-# Thuan Research — Thu thập & Chọn lọc Tài liệu Chuẩn (`resource.md`)
+# XT Research — Thu thập & Chọn lọc Tài liệu Chuẩn (`resource.md`)
 
 Tìm kiếm có chọn lọc các nguồn tài liệu chất lượng cao nhất cho chủ đề người dùng yêu cầu và ghi kết quả vào `resource.md` (hoặc đường dẫn người dùng chỉ định). Mục tiêu là **độ tin cậy và mật độ kỹ thuật cao**, chỉ giữ các nguồn giải quyết trực tiếp câu hỏi kỹ thuật.
 
@@ -41,7 +41,7 @@ Mỗi nguồn đưa vào `resource.md` phải gắn đúng 1 trong các nhãn sa
 
 ### Bước 1: Xác định câu hỏi cốt lõi & Phân tách hướng tìm
 
-Từ yêu cầu của người dùng, tách thành 3–5 câu hỏi kỹ thuật cụ thể cần trả lời. Sắp xếp theo thứ tự **tổng quan → chi tiết** (để `thuan-report` viết theo cùng trình tự):
+Từ yêu cầu của người dùng, tách thành 3–5 câu hỏi kỹ thuật cụ thể cần trả lời. Sắp xếp theo thứ tự **tổng quan → chi tiết** (để `xt-report` viết theo cùng trình tự):
 
 (1) Hệ thống dùng để làm gì? (2) Gồm những thành phần chính nào? (3) Cơ chế/API/code từng thành phần và edge cases? (4) Vận hành thế nào? (5) So với kiến trúc cũ / phiên bản trước / lựa chọn liền kề / hướng tương lai thì khác gì?
 
@@ -105,7 +105,7 @@ Ghi kết quả vào `resource.md` trong thư mục làm việc hiện tại (ho
 - [✅/🔎/⚠️] **[Tiêu đề Issue/PR/Thảo luận](<URL>)**
   - **Vấn đề thực tế**: <Edge case, bug ngầm hoặc cách workaround>
 
-## 5. Lộ trình đọc gợi ý (Đầu vào cho `thuan-report`)
+## 5. Lộ trình đọc gợi ý (Đầu vào cho `xt-report`)
 
 - **Tài liệu nên đọc nhất (tối đa 3 mục theo đúng vai trò — thiếu vai trò nào thì bỏ qua, không ghi gượng)**:
   - **Tổng quan**: [<Tên tài liệu tổng quan>](<URL>)

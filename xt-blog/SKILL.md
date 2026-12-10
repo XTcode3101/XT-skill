@@ -1,9 +1,9 @@
 ---
-name: thuan-blog
-description: Chuyển đổi file báo cáo kỹ thuật hoặc ghi chú (report.md hoặc file markdown người dùng cung cấp) thành bài blog công nghệ hấp dẫn, có lối dẫn dắt kể chuyện (storytelling) tự nhiên, giữ nguyên 100% hình ảnh và sơ đồ, bảo toàn cấu trúc các mục gốc và tự động bổ sung phần chào mở đầu cùng phần kết luận nếu thiếu. Dùng khi người dùng gọi "thuan-blog", yêu cầu biến report thành blog công nghệ, hoặc viết bài blog từ report.md.
+name: xt-blog
+description: Chuyển đổi file báo cáo kỹ thuật hoặc ghi chú (report.md hoặc file markdown người dùng cung cấp) thành bài blog công nghệ hấp dẫn, có lối dẫn dắt kể chuyện (storytelling) tự nhiên, giữ nguyên 100% hình ảnh và sơ đồ, bảo toàn cấu trúc các mục gốc và tự động bổ sung phần chào mở đầu cùng phần kết luận nếu thiếu. Dùng khi người dùng gọi "xt-blog", yêu cầu biến report thành blog công nghệ, hoặc viết bài blog từ report.md.
 ---
 
-# Thuan Blog — Biến Report Kỹ thuật thành Blog Công nghệ (`blog.md`)
+# XT Blog — Biến Report Kỹ thuật thành Blog Công nghệ (`blog.md`)
 
 Đọc file báo cáo kỹ thuật hoặc ghi chú (`report.md` hoặc file `.md` được chỉ định) và biên tập thành một bài **blog công nghệ** cuốn hút, có lối dẫn dắt kể chuyện (*tech storytelling*) tự nhiên, vừa sâu sắc về mặt kỹ thuật vừa dễ đọc và truyền cảm hứng.
 

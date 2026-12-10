@@ -1,9 +1,9 @@
 ---
-name: thuan-news
-description: Tìm kiếm, chọn lọc và tổng hợp các tin tức công nghệ IT & AI nóng hổi nhất từ các nguồn uy tín quốc tế và Việt Nam, viết thành bản tin tiếng Việt lưu vào file news-yy-mm-dd.md kèm link bài báo gốc. Dùng khi người dùng gọi "thuan-news", yêu cầu đọc báo công nghệ, điểm tin IT/AI hôm nay, tuần này hoặc tháng này.
+name: xt-news
+description: Tìm kiếm, chọn lọc và tổng hợp các tin tức công nghệ IT & AI nóng hổi nhất từ các nguồn uy tín quốc tế và Việt Nam, viết thành bản tin tiếng Việt lưu vào file news-yy-mm-dd.md kèm link bài báo gốc. Dùng khi người dùng gọi "xt-news", yêu cầu đọc báo công nghệ, điểm tin IT/AI hôm nay, tuần này hoặc tháng này.
 ---
 
-# Thuan News — Tổng hợp Bản tin Công nghệ IT & AI (`news-yy-mm-dd.md`)
+# XT News — Tổng hợp Bản tin Công nghệ IT & AI (`news-yy-mm-dd.md`)
 
 Tìm kiếm các tin tức công nghệ (IT & AI) mới và đáng chú ý nhất, chọn lọc kỹ lưỡng rồi biên tập thành một bản tin tiếng Việt mạch lạc, đọc như bài báo hoàn chỉnh và lưu vào `news-yy-mm-dd.md` (với `yy-mm-dd` là ngày tổng hợp tin, ví dụ `news-26-11-23.md`).
 

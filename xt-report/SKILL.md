@@ -1,9 +1,9 @@
 ---
-name: thuan-report
-description: Đọc sâu các tài liệu từ resource.md, danh sách link hoặc repo GitHub để tổng hợp thành báo cáo học tập kỹ thuật chi tiết, cô đọng, không lan man và lưu vào report.md. Dùng khi người dùng gọi "thuan-report", đưa file resource.md hoặc link GitHub/docs và yêu cầu viết báo cáo học tập, tổng hợp kiến thức chi tiết, hoặc tạo file report.md.
+name: xt-report
+description: Đọc sâu các tài liệu từ resource.md, danh sách link hoặc repo GitHub để tổng hợp thành báo cáo học tập kỹ thuật chi tiết, cô đọng, không lan man và lưu vào report.md. Dùng khi người dùng gọi "xt-report", đưa file resource.md hoặc link GitHub/docs và yêu cầu viết báo cáo học tập, tổng hợp kiến thức chi tiết, hoặc tạo file report.md.
 ---
 
-# Thuan Report — Tổng hợp Báo cáo Học tập Kỹ thuật (`report.md`)
+# XT Report — Tổng hợp Báo cáo Học tập Kỹ thuật (`report.md`)
 
 Đọc trực tiếp các nguồn tài liệu trong `resource.md` (hoặc link/repo người dùng cung cấp) và tổng hợp thành một bản báo cáo kỹ thuật chuyên sâu, súc tích trong `report.md`.
 

@@ -1,9 +1,9 @@
 ---
-name: thuan-agent-teach
-description: Tạo hoặc cập nhật file AGENTS.md cho thư mục học tập dựa trên report.md và resource.md, đồng thời hướng dẫn agent giải đáp thắc mắc theo cơ chế tra cứu phân tầng (ưu tiên report.md → lục tìm và đọc sâu trong resource.md / mã nguồn → tìm mới nếu thiếu). Dùng khi người dùng gọi "thuan-agent-teach", yêu cầu tạo AGENTS.md từ report/resource, hoặc nhờ giải đáp thắc mắc trong quá trình học.
+name: xt-agent-teach
+description: Tạo hoặc cập nhật file AGENTS.md cho thư mục học tập dựa trên report.md và resource.md, đồng thời hướng dẫn agent giải đáp thắc mắc theo cơ chế tra cứu phân tầng (ưu tiên report.md → lục tìm và đọc sâu trong resource.md / mã nguồn → tìm mới nếu thiếu). Dùng khi người dùng gọi "xt-agent-teach", yêu cầu tạo AGENTS.md từ report/resource, hoặc nhờ giải đáp thắc mắc trong quá trình học.
 ---
 
-# Thuan Agent Teach — Tạo `AGENTS.md` & Trợ giảng Kỹ thuật từ `report.md` + `resource.md`
+# XT Agent Teach — Tạo `AGENTS.md` & Trợ giảng Kỹ thuật từ `report.md` + `resource.md`
 
 Thiết lập môi trường học tập có chỉ mục rõ ràng thông qua file `AGENTS.md` và vận hành cơ chế hỏi đáp kỹ thuật bám sát nguồn gốc: **tra `report.md` trước → không có thì đào sâu vào `resource.md` và mã nguồn gốc → cập nhật lại kiến thức mới**.
 
@@ -19,7 +19,7 @@ Khi người học đặt câu hỏi hoặc gặp vướng mắc, mọi câu tr�
    - Dùng công cụ đọc file / web (`read_file`, `search_web`, hoặc subagent `code-explorer`, `docs-researcher`) để **mở đọc trực tiếp nguồn đó** (biến `🔎` thành `✅`).
    - Trả lời người học kèm trích dẫn chính xác (`path/to/file:line` hoặc URL) và hỏi xem người học có muốn ghi bổ sung ý mới này vào `report.md` không.
 3. **Tầng 3 — Tìm kiếm mở rộng (Khi cả `report.md` và `resource.md` đều chưa có)**:
-   - Thực hiện tìm kiếm mới theo đúng thứ tự ưu tiên của `thuan-research` (Docs chính thống → GitHub Repo/Source → Blog phân tích uy tín).
+   - Thực hiện tìm kiếm mới theo đúng thứ tự ưu tiên của `xt-research` (Docs chính thống → GitHub Repo/Source → Blog phân tích uy tín).
    - Trả lời kèm nhãn `✅`/`🔎`/`⚠️` và đề xuất cập nhật nguồn mới vào `resource.md`.
 
 ## Quy trình tạo `AGENTS.md` cho thư mục học tập (Steps)

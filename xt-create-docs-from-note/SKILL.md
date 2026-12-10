@@ -1,9 +1,9 @@
 ---
-name: thuan-create-docs-from-note
-description: 'Chuyển đổi file ghi chú học tập (NOTE.md hoặc file note người dùng cung cấp) thành 2 bản tài liệu song ngữ <tên-chủ-đề>-docs-vi.md và <tên-chủ-đề>-docs-en.md mạch lạc, dễ đọc theo bố cục Tổng quan → Các thành phần chính → Cách dùng → Tài liệu tham khảo (nếu có). Giữ trọn vẹn các ý chính từ note, trình bày tự nhiên và logic (không máy móc), chỉ bổ sung ý mới khi thực sự cần thiết. Dùng khi người dùng gọi "thuan-create-docs-from-note", yêu cầu chuyển NOTE.md thành docs, hoặc tạo file <chủ-đề>-docs-vi.md / -en.md từ ghi chú học tập.'
+name: xt-create-docs-from-note
+description: 'Chuyển đổi file ghi chú học tập (NOTE.md hoặc file note người dùng cung cấp) thành 2 bản tài liệu song ngữ <tên-chủ-đề>-docs-vi.md và <tên-chủ-đề>-docs-en.md mạch lạc, dễ đọc theo bố cục Tổng quan → Các thành phần chính → Cách dùng → Tài liệu tham khảo (nếu có). Giữ trọn vẹn các ý chính từ note, trình bày tự nhiên và logic (không máy móc), chỉ bổ sung ý mới khi thực sự cần thiết. Dùng khi người dùng gọi "xt-create-docs-from-note", yêu cầu chuyển NOTE.md thành docs, hoặc tạo file <chủ-đề>-docs-vi.md / -en.md từ ghi chú học tập.'
 ---
 
-# Thuan Create Docs From Note — Chuyển Note Học tập thành Tài liệu Song ngữ (`-vi.md` & `-en.md`)
+# XT Create Docs From Note — Chuyển Note Học tập thành Tài liệu Song ngữ (`-vi.md` & `-en.md`)
 
 Đọc file ghi chú học tập (`NOTE.md` hoặc file note được chỉ định), sắp xếp và biên tập lại toàn bộ ý chính thành **2 bản tài liệu hoàn chỉnh** (1 bản tiếng Việt và 1 bản tiếng Anh) trình bày mạch lạc, tự nhiên và dễ đọc.
 

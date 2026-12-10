@@ -1,11 +1,11 @@
 ---
-name: thuan-post-blog
-description: Chuyển đổi 1 file bài viết blog (blog.md hoặc file markdown bất kỳ) sang đúng định dạng chuẩn của Jekyll Chirpy (YYYY-MM-DD-slug.md), tự động phân tích nội dung để gắn categories (1-2 cấp), tags, bật math/mermaid nếu có, chuẩn hóa hình ảnh (chuyển cú pháp Obsidian ![[...]] sang Markdown chuẩn và copy toàn bộ ảnh vào thư mục chung assets/img/posts/) rồi lưu trực tiếp vào thư mục _posts/ của blog. Dùng khi người dùng gọi "thuan-post-blog", yêu cầu chuẩn hóa file blog để đăng lên Jekyll Chirpy, hoặc tự gắn tag/category cho bài blog.
+name: xt-post-blog
+description: Chuyển đổi 1 file bài viết blog (blog.md hoặc file markdown bất kỳ) sang đúng định dạng chuẩn của Jekyll Chirpy (YYYY-MM-DD-slug.md), tự động phân tích nội dung để gắn categories (1-2 cấp), tags, bật math/mermaid nếu có, chuẩn hóa hình ảnh (chuyển cú pháp Obsidian ![[...]] sang Markdown chuẩn và copy toàn bộ ảnh vào thư mục chung assets/img/posts/) rồi lưu trực tiếp vào thư mục _posts/ của blog. Dùng khi người dùng gọi "xt-post-blog", yêu cầu chuẩn hóa file blog để đăng lên Jekyll Chirpy, hoặc tự gắn tag/category cho bài blog.
 ---
 
-# Thuan Post Blog — Chuẩn hóa & Xuất bản bài Blog lên Jekyll Chirpy
+# XT Post Blog — Chuẩn hóa & Xuất bản bài Blog lên Jekyll Chirpy
 
-Skill này nhận đầu vào là một file bài viết Markdown (ví dụ `blog.md` tạo từ `thuan-blog`, hoặc bất kỳ file `.md` nào người dùng chỉ định) và biến nó thành file bài viết chuẩn 100% của **Jekyll Chirpy**, sẵn sàng đăng lên GitHub Pages (`XTcode3101.github.io`).
+Skill này nhận đầu vào là một file bài viết Markdown (ví dụ `blog.md` tạo từ `xt-blog`, hoặc bất kỳ file `.md` nào người dùng chỉ định) và biến nó thành file bài viết chuẩn 100% của **Jekyll Chirpy**, sẵn sàng đăng lên GitHub Pages (`XTcode3101.github.io`).
 
 ---
 
@@ -47,7 +47,7 @@ Skill này nhận đầu vào là một file bài viết Markdown (ví dụ `blo
    - Luôn mặc định sử dụng repo blog tại: `c:\Users\thuan\OneDrive\Documents\Blog\XTcode3101.github.io` (trừ khi người dùng chỉ định rõ một đường dẫn repo blog khác).
    - Thư mục lưu bài viết đầu ra: `c:\Users\thuan\OneDrive\Documents\Blog\XTcode3101.github.io\_posts\`
    - Thư mục lưu ảnh chung: `c:\Users\thuan\OneDrive\Documents\Blog\XTcode3101.github.io\assets\img\posts\`
-   - Lưu ý: Dù người dùng đang mở workspace ở thư mục học tập (`Study/...`) hay bất kỳ đâu, chỉ cần gọi `/thuan-post-blog <file>`, skill phải tự động xuất bản bài vào đúng thư mục `_posts/` và ảnh vào `assets/img/posts/` của repo trên mà không cần hỏi lại.
+   - Lưu ý: Dù người dùng đang mở workspace ở thư mục học tập (`Study/...`) hay bất kỳ đâu, chỉ cần gọi `/xt-post-blog <file>`, skill phải tự động xuất bản bài vào đúng thư mục `_posts/` và ảnh vào `assets/img/posts/` của repo trên mà không cần hỏi lại.
 3. Liệt kê nhanh các bài viết đã có trong `_posts/` để nắm hệ thống `categories` và `tags` đang dùng.
 
 ### Bước 2: Trích xuất Metadata & Tạo Slug
@@ -67,7 +67,7 @@ Skill này nhận đầu vào là một file bài viết Markdown (ví dụ `blo
      - Chuyển tất cả thẻ ảnh trong bài về chuẩn Markdown gọn đẹp: `![Mô tả ảnh sát ngữ cảnh](ten-file-anh-da-chuan-hoa.png)`.
 2. **Xử lý Heading & Front Matter**:
    - Xóa dòng `# <Tiêu đề>` đầu tiên ở đầu bài (đã đưa vào `title:` của Front Matter).
-   - Kiểm tra hệ thống Heading: Trong Chirpy, các mục chính của bài viết nên bắt đầu từ `##` (H2), mục con là `###` (H3). Nếu bài gốc dùng `###` làm cấp mục lớn nhất (như mẫu của `thuan-blog`), hãy nâng `###` lên `##` và `####` lên `###` để Mục lục (TOC) của Chirpy nhận diện đầy đủ.
+   - Kiểm tra hệ thống Heading: Trong Chirpy, các mục chính của bài viết nên bắt đầu từ `##` (H2), mục con là `###` (H3). Nếu bài gốc dùng `###` làm cấp mục lớn nhất (như mẫu của `xt-blog`), hãy nâng `###` lên `##` và `####` lên `###` để Mục lục (TOC) của Chirpy nhận diện đầy đủ.
 
 ### Bước 4: Ghi file vào `_posts/` & Báo cáo kết quả
 1. Lưu file hoàn chỉnh vào `XTcode3101.github.io/_posts/YYYY-MM-DD-<slug>.md` (nếu file nguồn là một bản nháp tạm như `Untitled.md` nằm sẵn trong `_posts/`, hãy xóa file nháp tạm đó sau khi đã tạo file chuẩn để không bị trùng lặp bài viết).
