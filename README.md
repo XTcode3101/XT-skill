@@ -1,0 +1,121 @@
+# XT Skill
+
+Bộ skill cá nhân cho coding agent (Claude Code, Codex, Antigravity, Pi…) mà mình dùng hằng ngày để học công nghệ mới, ghi chú, viết blog, và hiểu code do agent viết.
+
+## Vì sao lại là skill?
+
+Giờ ai cũng dùng coding agent, và phần lớn dùng cùng vài model giống nhau. Vậy điều gì khiến agent của người này làm việc tốt hơn agent của người khác?
+
+Theo mình, một trong những thứ quan trọng nhất là **skill**: những bản hướng dẫn ngắn dạy agent làm một việc cụ thể *theo đúng cách bạn muốn*. Skill giúp agent:
+
+- **Thông minh hơn.** Agent biết quy trình tốt nhất cho từng việc: tìm tài liệu từ nguồn nào trước, kiểm chứng ra sao, đọc code theo thứ tự nào. Nó không phải đoán.
+- **Hợp với bạn hơn.** Agent viết đúng văn phong, đúng bố cục, đúng chỗ lưu file bạn quen dùng. Bạn không phải dặn đi dặn lại mỗi lần.
+
+Repo này là những skill mình thấy thực sự hữu dụng. Bạn có thể **dùng luôn**, hoặc **đọc để tham khảo** rồi tự viết skill cho riêng mình. Mỗi skill chỉ là một file `SKILL.md`, đọc vài phút là hiểu.
+
+## Danh sách skill
+
+### Học một công nghệ mới
+
+| Skill | Làm gì |
+|---|---|
+| [`xt-research`](xt-research/SKILL.md) | Tìm và chấm điểm tài liệu về một chủ đề: docs chính thống trước, rồi GitHub, rồi blog uy tín. Kết quả lưu vào `resource.md`. |
+| [`xt-report`](xt-report/SKILL.md) | Đọc sâu các nguồn trong `resource.md`, link hoặc repo GitHub, rồi viết báo cáo học tập chi tiết, cô đọng vào `report.md`. |
+| [`xt-agent-teach`](xt-agent-teach/SKILL.md) | Tạo `AGENTS.md` để agent thành trợ giảng. Khi bạn hỏi, nó tra `report.md` trước, thiếu thì đào vào `resource.md` hoặc mã nguồn, vẫn thiếu thì tìm mới. |
+
+### Ghi chú và tài liệu
+
+| Skill | Làm gì |
+|---|---|
+| [`xt-standard-note`](xt-standard-note/SKILL.md) | Sửa thẳng vào note học tập, note nhiệm vụ hoặc note họp: làm rõ ý, sửa lỗi, sắp lại cho mạch lạc. Không thêm ý của AI. |
+| [`xt-create-docs-from-note`](xt-create-docs-from-note/SKILL.md) | Biến note học tập thành 2 bản tài liệu song ngữ Việt và Anh, theo bố cục Tổng quan → Thành phần → Cách dùng. |
+| [`xt-blog`](xt-blog/SKILL.md) | Biến `report.md` hoặc note thành bài blog công nghệ có dẫn dắt, giữ nguyên hình ảnh và sơ đồ. |
+| [`xt-news`](xt-news/SKILL.md) | Tổng hợp tin IT và AI nổi bật trong ngày, tuần hoặc tháng từ nguồn trong nước và quốc tế, kèm link gốc. |
+
+### Hiểu code do agent viết
+
+Spec và plan của agent viết cho máy đọc, người đọc rất mệt. Hai skill này viết lại cho người, tập trung vào **những gì agent tự quyết** chứ không nhắc lại yêu cầu của bạn.
+
+| Skill | Làm gì |
+|---|---|
+| [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn gọn: hệ thống làm gì, các module, các luồng nghiệp vụ, các logic chính (xử lý xung đột, lỗi…), và chỗ agent làm khác yêu cầu. |
+| [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đọc code thật và viết `explain-architecture.md` thật chi tiết: các mục như trên, kèm `file:line` làm chứng, và thêm mục "mỗi file làm gì". Dự án lớn thì chia nhiều subagent đọc song song. |
+
+## Các skill nối với nhau thế nào
+
+```mermaid
+flowchart LR
+  A[xt-research] -->|resource.md| B[xt-report]
+  B -->|report.md| C[xt-agent-teach]
+  B -->|report.md| D[xt-blog]
+  N[NOTE.md] --> S[xt-standard-note]
+  S --> E[xt-create-docs-from-note]
+  S --> D
+  P[spec + plan] --> X[xt-explain-plan]
+  X -.->|agent code xong| Y[xt-explain-architecture]
+```
+
+Ví dụ khi học một thư viện mới:
+1. `xt-research LangGraph` để gom tài liệu tốt nhất.
+2. `xt-report` để có bản tổng hợp đọc trong 20 phút.
+3. `xt-agent-teach` để vừa học vừa hỏi agent.
+4. `xt-blog` khi muốn chia sẻ lại những gì đã học.
+
+## Cài đặt
+
+Clone repo:
+
+```bash
+git clone https://github.com/XTcode3101/XT-skill.git
+```
+
+Rồi copy các thư mục `xt-*` vào thư mục skill của agent bạn dùng:
+
+| Agent | Thư mục skill |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex CLI | `~/.codex/skills/` |
+| Antigravity | `~/.gemini/config/skills/` |
+| Pi | `~/.pi/agent/skills/` |
+
+```bash
+# Ví dụ với Claude Code
+cp -r XT-skill/xt-* ~/.claude/skills/
+```
+
+Chỉ cần skill nào thì copy thư mục skill đó.
+
+## Cách dùng
+
+Gọi tên skill trong lúc chat với agent, ví dụ:
+
+```
+/xt-research Model Context Protocol
+xt-standard-note NOTE.md
+xt-explain-plan docs/superpowers/plans/2026-12-10-feature.md
+```
+
+Agent cũng tự dùng skill khi yêu cầu của bạn khớp với mô tả, ví dụ khi bạn nói "plan dài quá đọc không hiểu" hoặc "chuẩn hóa note này giúp mình".
+
+## Tự viết skill cho mình
+
+Một skill tối thiểu chỉ là một thư mục chứa file `SKILL.md`:
+
+```markdown
+---
+name: ten-skill
+description: Dùng khi người dùng ... (mô tả KHI NÀO cần dùng, agent dựa vào đây để chọn skill)
+---
+
+# Tên skill
+
+Quy trình từng bước, khung output, ví dụ.
+```
+
+Vài kinh nghiệm khi viết:
+- **`description` là thứ quan trọng nhất.** Agent chỉ đọc dòng này để quyết định có dùng skill hay không. Hãy ghi rõ các câu người dùng hay nói.
+- **Mô tả output là gì** (các phần, theo thứ tự) hiệu quả hơn liệt kê "đừng làm X".
+- **Cho agent chạy thử trước khi viết skill**, xem nó tự làm sai ở đâu, rồi viết skill để sửa đúng chỗ đó.
+- Bắt đầu từ việc bạn làm lặp đi lặp lại và đã phải dặn agent quá 3 lần.
+
+Các skill trong repo viết bằng tiếng Việt và theo thói quen làm việc của mình. Cứ thoải mái fork rồi sửa cho hợp với bạn.
