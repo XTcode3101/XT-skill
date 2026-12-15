@@ -39,7 +39,10 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản n�
 **Danh sách module và luồng ở bản tổng quan là bản đồ để giao việc cho bản chi tiết.**
 
 ### Bước 3: Giao việc đọc chi tiết cho subagent
-Dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpose`), giao tất cả trong **một lượt** để chạy cùng lúc:
+Dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpose`). **Ưu tiên giao theo đợt (lần lượt) khi thông tin phần trước là đầu vào cho phần sau**, thay vì lúc nào cũng thả tất cả chạy song song:
+
+- **Khi nên giao lần lượt theo đợt:** Hệ thống lớn hoặc luồng chạy xuyên nhiều module phức tạp — nên giao **Đọc code** (hoặc các module nền tảng) chạy trước để chốt đúng điểm vào, hàm chính và logic; sau đó truyền tóm tắt kết quả này làm ngữ cảnh cho lượt sau (**Đọc luồng** hoặc các module phụ thuộc) để lần luồng chính xác ngay từ đầu, tránh lệch pha.
+- **Khi có thể chạy cùng lúc:** Các nhóm module thực sự độc lập nhau (ví dụ frontend và backend tách biệt rõ qua API) có thể giao song song trong một đợt.
 
 | Vai | Số lượng | Làm gì | Lời dặn |
 |---|---|---|---|
@@ -61,7 +64,9 @@ Không gọi được subagent thì agent chính tự làm cả hai vai, theo đ
 - Kết quả chi tiết cho thấy bản tổng quan sai hoặc thiếu (module chia sai, luồng đi sai thứ tự) thì sửa bản tổng quan cho khớp.
 
 ### Bước 5: Viết bản chi tiết
-`docs/explain-architecture-detail.md` dùng các mục lớn dưới đây làm khung (theo thứ tự). **Đây chỉ là khung mục lớn** — cách trình bày chi tiết bên trong mỗi mục (đoạn văn giải thích, bảng, sơ đồ Mermaid, danh sách đánh số hay gạch đầu dòng) linh hoạt theo độ phức tạp của hệ thống và kết quả subagent trả về, miễn sao người đọc dễ hiểu và nắm được bản chất, không ép khuôn gạch đầu dòng cứng nhắc.
+Agent chính tổng hợp và **viết lần lượt từng mục theo thứ tự** (mục trước làm nền cho mục sau: từ Bối cảnh & Yêu cầu → Tư duy thiết kế & Module → Luồng nghiệp vụ → Logic chính → Điểm bất thường & Bảng file), để thông tin ở phần sau kế thừa tự nhiên từ phần trước, không bị rời rạc hay lặp ý.
+
+`docs/explain-architecture-detail.md` dùng các mục lớn dưới đây làm khung (theo thứ tự). **Đây chỉ là khung mục lớn** — cách trình bày chi tiết bên trong mỗi mục (đoạn văn giải thích, bảng, sơ đồ Mermaid, danh sách đánh số hay gạch đầu dòng) linh hoạt theo độ phức tạp của hệ thống và kết quả subagent trả về, ưu tiên **trình bày đẹp, thoáng mắt, dễ đọc**, không ép khuôn gạch đầu dòng cứng nhắc.
 
 **Đầu file** — link sang bản tổng quan; folder đã đọc; ngày viết; link tương đối tới các tài liệu đã dùng; mục lục.
 
