@@ -44,7 +44,7 @@ Dùng subagent `code-explorer` (không có thì `Explore` hoặc `general-purpos
 | Vai | Số lượng | Làm gì | Lời dặn |
 |---|---|---|---|
 | **Đọc code** | Một con cho mỗi nhóm module **hiểu được độc lập** | Đọc dọc từng module, từng file: trách nhiệm, điểm vào, logic và quy tắc, nhiệm vụ từng file và folder, mẫu lặp lại, điểm bất thường. | `code-reader-prompt.md` |
-| **Đọc luồng** | Luôn một con | Lần ngang từng luồng nghiệp vụ từ điểm vào xuyên qua các module tới kết quả: các bước, các nhánh, chỗ chuyển giao giữa module. | `flow-reader-prompt.md` |
+| **Đọc luồng** | 1 con (dự án nhỏ/vừa) hoặc **chia nhiều con theo nhóm luồng/miền nghiệp vụ** (hệ thống lớn) | Lần ngang từng luồng nghiệp vụ được giao từ điểm vào xuyên qua các module tới kết quả: các bước, các nhánh, chỗ chuyển giao giữa module. | `flow-reader-prompt.md` |
 
 **Chia nhóm module cho hợp lý:**
 - Một nhóm là trọn một hoặc vài module hay gọi nhau, đủ lớn để đáng một agent. Ranh giới tự nhiên: backend và frontend, các service riêng, các package riêng.
@@ -61,13 +61,13 @@ Không gọi được subagent thì agent chính tự làm cả hai vai, theo đ
 - Kết quả chi tiết cho thấy bản tổng quan sai hoặc thiếu (module chia sai, luồng đi sai thứ tự) thì sửa bản tổng quan cho khớp.
 
 ### Bước 5: Viết bản chi tiết
-`docs/explain-architecture-detail.md` gồm đúng các phần sau, theo thứ tự:
+`docs/explain-architecture-detail.md` dùng các mục lớn dưới đây làm khung (theo thứ tự). **Đây chỉ là khung mục lớn** — cách trình bày chi tiết bên trong mỗi mục (đoạn văn giải thích, bảng, sơ đồ Mermaid, danh sách đánh số hay gạch đầu dòng) linh hoạt theo độ phức tạp của hệ thống và kết quả subagent trả về, miễn sao người đọc dễ hiểu và nắm được bản chất, không ép khuôn gạch đầu dòng cứng nhắc.
 
 **Đầu file** — link sang bản tổng quan; folder đã đọc; ngày viết; link tương đối tới các tài liệu đã dùng; mục lục.
 
 Mỗi phần mở đầu bằng 1–2 câu tóm ý của phần đó, rồi mới vào chi tiết.
 
-**0. Bạn đã yêu cầu gì** — 3–7 gạch đầu dòng, lấy từ spec, plan, README. Không có tài liệu nào nói rõ thì suy từ code và ghi rõ là suy ra.
+**0. Bạn đã yêu cầu gì** — tóm tắt các yêu cầu chính từ spec, plan, README. Không có tài liệu nào nói rõ thì suy từ code và ghi rõ là suy ra.
 
 **1. Hệ thống làm gì** — một đoạn ngắn: ai dùng, dùng để làm gì, nằm ở đâu trong hệ thống lớn hơn (gọi ai, ai gọi nó), các dịch vụ bên ngoài và vai trò của chúng. Kèm sơ đồ tổng thể.
 
@@ -75,14 +75,9 @@ Mỗi phần mở đầu bằng 1–2 câu tóm ý của phần đó, rồi mớ
 
 **3. Các module chính** — sơ đồ mermaid các module và chiều phụ thuộc, rồi mỗi module một mục `### 3.x <Tên theo việc làm>`: lo việc gì (2–3 câu); nằm ở folder nào; làm việc với module nào; vì sao tách riêng (nếu thấy lý do); điểm vào chính (`file:line`).
 
-**4. Các luồng nghiệp vụ chính** — mỗi tình huống sử dụng một mục `### 4.x`, cùng tên với bản tổng quan. Mỗi luồng:
-- Sơ đồ mermaid `sequenceDiagram`, người dùng là đối tượng đầu tiên, các bước đi qua module.
-- Các bước đánh số, khoảng 4–8 bước chính (gộp các bước vặt). Mỗi bước một câu lời thường, ghi module ở đầu; `file:line` chỉ thêm ở bước quan trọng (chỗ quyết định, chỗ chuyển giữa module).
-- Các nhánh quan trọng (2–4): lỗi, không đủ quyền, hủy giữa chừng, đầu vào sai — mỗi nhánh một câu: khi nào xảy ra và người dùng thấy gì.
+**4. Các luồng nghiệp vụ chính** — mỗi tình huống sử dụng (hoặc nhóm luồng nếu hệ thống lớn) một mục `### 4.x`, khớp tên với bản tổng quan. Trình bày sao cho dễ theo dõi nhất (có thể kết hợp sơ đồ `sequenceDiagram` / `flowchart`, đoạn văn dẫn dắt, các bước chính đi qua từng module và các nhánh quan trọng như lỗi, phân quyền, hủy giữa chừng, đầu vào sai). Thêm `file:line` ở các chỗ quyết định hoặc chuyển giao giữa module. Luồng khởi động, triển khai, chuyển dữ liệu gom vào mục "Luồng vận hành" ở cuối phần này.
 
-Luồng khởi động, triển khai, chuyển dữ liệu gom vào mục "Luồng vận hành" ở cuối phần này.
-
-**5. Các logic chính** — những quy tắc người đọc cần biết để hiểu hành vi của hệ thống hoặc để sửa code an toàn; bỏ các kiểm tra vặt. Xếp theo nhóm có trong code: xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, cache và trạng thái, dọn dẹp tài nguyên. Mỗi quy tắc một mục `### 5.x`, đặt tên theo vấn đề ("Hai request ghi cùng lúc", "Người chưa đăng nhập gọi API"), không theo file; viết 3–5 câu: gặp tình huống gì → hệ thống xử lý thế nào (kèm con số cụ thể nếu có: giới hạn, timeout, số lần thử lại) → vì sao chọn cách này, mặt bất lợi nếu có. Một `file:line` ở cuối mục.
+**5. Các logic chính** — những quy tắc người đọc cần biết để hiểu hành vi hệ thống hoặc sửa code an toàn; bỏ các kiểm tra vặt. Có thể nhóm theo chủ đề thực tế trong code (xung đột và đồng thời, xác thực và phân quyền, lỗi và thử lại, giới hạn và kiểm tra đầu vào, cache và trạng thái, dọn dẹp tài nguyên...). Đặt tên mục `### 5.x` theo vấn đề ("Hai request ghi cùng lúc", "Người chưa đăng nhập gọi API"), không theo tên file; giải thích rõ tình huống, cách hệ thống xử lý (kèm con số cụ thể nếu có: giới hạn, timeout, số lần thử lại), lý do/đánh đổi nếu thấy, và gắn `file:line` để đối chiếu. Cách trình bày tự chọn (đoạn văn, bảng tóm tắt quy tắc, hoặc sơ đồ trạng thái) tùy độ phức tạp.
 
 **6. Chỗ code khác yêu cầu và điểm bất thường** — đối chiếu với tài liệu: mỗi điểm một dòng, khác gì, `file:line`. Thêm điểm bất thường đáng chú ý: chỗ có vẻ là bug, dữ liệu nhạy cảm bị lộ, comment lệch code, code không dùng, giá trị viết cứng — quan trọng nhất lên trước. Ghi rõ là quan sát khi đọc, chưa chạy thử (không chạy test hay app trừ khi người dùng yêu cầu). Không có gì thì ghi "Không thấy".
 

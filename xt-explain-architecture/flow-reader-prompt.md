@@ -1,6 +1,6 @@
 # Lời dặn cho subagent "Đọc luồng"
 
-Điền các chỗ `<...>` rồi gửi cho subagent `code-explorer`. Luôn chỉ một con, để thấy trọn mỗi luồng.
+Điền các chỗ `<...>` rồi gửi cho subagent `code-explorer`. Dự án nhỏ/vừa dùng 1 con; hệ thống lớn có thể chia nhiều con theo từng nhóm luồng/miền nghiệp vụ để mỗi con xử lý gọn và sâu.
 
 ---
 
@@ -19,14 +19,14 @@ Với mỗi luồng, bắt đầu từ chỗ người dùng tác động (reques
 
 **Trả về dữ kiện gọn, mọi ý kèm `file:line`;** ý nào không chỉ ra được `file:line` thì bỏ. Số dòng tính **riêng trong từng file**, lấy từ công cụ đọc file, không ước lượng.
 
-Với từng luồng:
+Với từng luồng được giao, hãy trình bày rõ ràng theo cấu trúc hợp lý nhất với độ phức tạp của luồng (có thể dùng đoạn văn dẫn dắt, bảng, sơ đồ, hoặc danh sách đánh số/gạch đầu dòng), đảm bảo đủ 4 ý sau:
 1. **Tên luồng** — theo việc người dùng làm; ai là người dùng (khách, admin…).
-2. **Các bước theo thứ tự** — mỗi bước một dòng: `việc xảy ra bằng lời thường — module — hàm (file:line)`. Đánh dấu chỗ chuyển giao từ module này sang module khác.
-3. **Các nhánh** — lỗi, chưa đăng nhập hoặc không đủ quyền, hủy giữa chừng, đầu vào sai, hết thời gian, trường hợp đặc biệt: mỗi nhánh nói điều kiện, xảy ra ở đâu (`file:line`), và người dùng thấy gì.
+2. **Diễn biến qua các module** — đi từ đầu đến cuối qua những module nào, các bước chính và chỗ chuyển giao giữa module, kèm tên hàm và `file:line`.
+3. **Các nhánh quan trọng** — lỗi, chưa đăng nhập hoặc không đủ quyền, hủy giữa chừng, đầu vào sai, hết thời gian, trường hợp đặc biệt: điều kiện xảy ra (`file:line`) và người dùng thấy gì.
 4. **Kết quả** — người dùng nhận được gì; dữ liệu nào được lưu hoặc thay đổi.
 
-Cuối cùng:
-5. **Luồng vận hành** — khởi động, triển khai, chuyển dữ liệu: mỗi luồng vài bước chính.
-6. **Điều đáng chú ý giữa các luồng** — chỗ nhiều luồng dùng chung, chỗ hai luồng có thể đụng nhau (cùng ghi một dữ liệu, cùng giữ một tài nguyên), chỗ luồng có vẻ bị đứt hoặc thiếu xử lý. Ghi là quan sát, chưa chạy thử.
+Cuối cùng (nếu thuộc phạm vi bạn phụ trách):
+5. **Luồng vận hành** — khởi động, triển khai, chuyển dữ liệu.
+6. **Điều đáng chú ý giữa các luồng** — chỗ nhiều luồng dùng chung, chỗ có thể đụng nhau (cùng ghi một dữ liệu, cùng giữ một tài nguyên), chỗ luồng có vẻ bị đứt hoặc thiếu xử lý. Ghi rõ là quan sát khi đọc, chưa chạy thử.
 
-Viết tiếng Việt, gạch đầu dòng, không mở bài kết bài.
+Viết tiếng Việt tự nhiên, trình bày sao cho mạch lạc và dễ đọc nhất, không cần mở bài kết bài rườm rà.

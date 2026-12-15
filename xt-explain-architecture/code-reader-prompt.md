@@ -29,4 +29,4 @@ Cho cả phần của bạn:
 6. **Mẫu lặp lại** — những cách làm xuất hiện ở nhiều chỗ, cho thấy tư duy thiết kế: cách xử lý lỗi, chỗ đặt ranh giới tin cậy (dữ liệu nào bị nghi ngờ, kiểm ở đâu), cách giữ hoặc không giữ trạng thái, cách chia trách nhiệm. Mỗi mẫu: mô tả 1 câu, 2–4 chỗ xuất hiện (`file:line`), lý do nếu có comment.
 7. **Điểm bất thường và chỗ khác tài liệu** — code không dùng, comment lệch code, giá trị viết cứng, chỗ có vẻ bug, dữ liệu nhạy cảm, chỗ code làm khác hoặc làm thêm so với tài liệu. Ghi là quan sát, chưa chạy thử.
 
-Viết tiếng Việt, gạch đầu dòng, không mở bài kết bài.
+Viết tiếng Việt tự nhiên; tự chọn cách trình bày rõ ràng, hợp lý nhất cho từng mục (đoạn văn ngắn, bảng, sơ đồ hoặc danh sách) tùy độ lớn của module, không cần mở bài kết bài rườm rà.
