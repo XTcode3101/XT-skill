@@ -1,110 +1,112 @@
 ---
 name: xt-report
-description: 'Dùng khi người dùng gọi "xt-report", đưa resource.md, danh sách link, docs hoặc repo GitHub và muốn có báo cáo học tập kỹ thuật, nói "tổng hợp kiến thức", "viết report", hoặc cần file report.md.'
+description: 'Dùng khi người dùng gọi "xt-report", đưa resource.md, danh sách link, docs hoặc repo GitHub và muốn có báo cáo học tập tổng quan, nói "tổng hợp kiến thức", "viết report", "cho mình cái nhìn tổng quan", "nắm mindset", hoặc cần file report.md.'
 ---
 
-# XT Report — Tổng hợp Báo cáo Học tập Kỹ thuật (`report.md`)
+# XT Report — Báo cáo Tổng quan để Nắm Mindset (`report.md`)
 
-Đọc trực tiếp các nguồn tài liệu trong `resource.md` (hoặc link/repo người dùng cung cấp) và tổng hợp thành một bản báo cáo kỹ thuật chuyên sâu, súc tích trong `report.md`.
+Đọc các nguồn trong `resource.md` (hoặc link/repo người dùng đưa), rồi viết `report.md`: một bản **tổng quan ngắn, dễ hiểu nhưng đủ ý** để người học nắm *cách nghĩ* về chủ đề trong 10–15 phút, kèm **2–3 tài liệu uy tín** để đọc chi tiết sau đó.
 
-## Nguyên tắc viết báo cáo (Core Rules)
+`report.md` là tấm bản đồ, không phải cuốn sách. Chi tiết API, code đầy đủ, edge case hiếm thuộc về các tài liệu được đề xuất ở mục "Đọc tiếp".
 
-1. **Đọc thật trước khi viết (`✅`)**:
-   - Mở đọc trực tiếp nội dung từng tài liệu và file mã nguồn trong `resource.md` (biến các nguồn `🔎` thành `✅`).
-   - Nếu gặp repo GitHub lớn hoặc nhiều tài liệu, có thể huy động subagent `code-explorer`, `docs-researcher`, và dùng `fact-checker` để kiểm chứng chéo các nhận định quan trọng trước khi viết.
-2. **Viết từ TỔNG QUAN đến CHI TIẾT (bắt buộc)**:
-   - Thứ tự cố định: *Hệ thống dùng để làm gì → Kiến trúc gồm những thành phần chính nào → Chi tiết từng thành phần → Vận hành → So sánh với kiến trúc cũ / hiện tại / tương lai*.
-   - Người đọc dừng ở bất kỳ mục nào cũng phải hiểu được trọn vẹn phần đã đọc. Không dùng một khái niệm trước khi nó được giới thiệu; không nhảy vào code/API trước khi người đọc biết thành phần đó nằm ở đâu trong bức tranh chung.
-   - Gộp thông tin từ nhiều nguồn theo trục kiến thức, không tóm tắt rời rạc từng link.
-3. **Dễ hiểu nhưng vẫn kỹ thuật, không lan man**:
-   - Bỏ lời mở đầu sáo rỗng ("Trong kỷ nguyên AI hiện nay...").
-   - Mỗi thuật ngữ mới: giải thích 1 câu bằng lời thường ngay lần đầu xuất hiện, kèm 1 ví dụ cụ thể hoặc phép so sánh đời thường. Ưu tiên bảng và sơ đồ cho phần "gồm những gì / khác nhau thế nào".
-   - Mỗi phần lớn mở đầu bằng 1–2 câu "phần này trả lời câu hỏi gì". Mỗi câu còn lại mang thông tin cụ thể (cơ chế, hàm, tham số, ràng buộc, lý do thiết kế).
-   - Mục so sánh (cũ / hiện tại / tương lai) phải dựa trên nguồn: changelog/what's-new/migration guide cho "cũ → nay", docs so sánh hoặc đối tượng liền kề cho "hiện tại", roadmap/spec draft/issue cho "tương lai". Không có nguồn thì ghi rõ "chưa kiểm chứng", không suy đoán.
-4. **Mọi khẳng định kỹ thuật đều có nguồn tại chỗ**:
-   - Ghi kèm nhãn `✅`/`🔎`/`⚠️` và trích dẫn rõ nguồn ngay cạnh nhận định: `[Tên docs](URL)` hoặc `path/to/file.ts:line` (tên hàm/class).
-   - Không chắc chắn hoặc tài liệu chưa nói rõ thì ghi thẳng vào mục **Chưa kiểm chứng / Câu hỏi mở**, tuyệt đối không suy đoán như sự thật.
+## Nguyên tắc viết
 
-## Quy trình thực hiện (Steps)
+1. **Đọc thật trước khi viết**: mở đọc trực tiếp các nguồn chính trong `resource.md` (Tier 1/2), xác nhận cơ chế từ docs hoặc code. Báo cáo ngắn nhưng mọi ý vẫn phải đúng với nguồn.
+2. **Tổng quan → chi tiết**: *Dùng để làm gì → Mindset cốt lõi → Gồm những gì → Chạy thế nào → Quyết định & bẫy chính → So sánh → Đọc tiếp*. Người đọc dừng ở mục nào cũng hiểu trọn phần đã đọc; không dùng khái niệm trước khi giới thiệu nó.
+3. **Ngắn mà đủ**:
+   - Tổng độ dài khoảng **800–1500 từ** (không tính sơ đồ và bảng), đọc trong 10–15 phút.
+   - Mỗi thuật ngữ mới: 1 câu lời thường + 1 ví dụ hoặc so sánh đời thường.
+   - Ưu tiên bảng và 1 sơ đồ Mermaid cho phần "gồm những gì / khác nhau thế nào".
+   - Code: tối đa **1 đoạn ≤ 15 dòng**, và chỉ khi đó là "hợp đồng" cốt lõi (interface, chữ ký hàm chính). Còn lại trỏ tới tài liệu ở mục "Đọc tiếp".
+4. **Nguồn gọn tại chỗ**: mỗi ý kỹ thuật kèm 1 nguồn ngắn ngay cạnh: `[Tên](URL)` hoặc `path/file.ts:line`, có nhãn `✅` (đã đọc) / `🔎` (mới thấy qua tìm kiếm) / `⚠️` (lưu ý phiên bản). Không chắc thì ghi vào mục **Câu hỏi mở**, không viết như sự thật.
 
-### Bước 1: Nhận diện đầu vào (`resource.md` hoặc trực tiếp GitHub Repo) & Xác định trọng tâm
+## Quy trình
 
-Xử lý linh hoạt theo loại đầu vào người dùng cung cấp:
+### Bước 1: Xác định đầu vào và trọng tâm
 
-- **Trường hợp A — Đầu vào là `resource.md` (hoặc danh sách nhiều link)**:
-  - Đọc `resource.md` và đối chiếu với câu hỏi/yêu cầu cụ thể của người dùng để chọn ra các nguồn và file code cần khai thác sâu.
-- **Trường hợp B — Đầu vào là 1 link GitHub hoặc đường dẫn repo cục bộ (không có `resource.md`)**:
-  - Tự thực hiện bước lọc nhanh trong repo trước khi viết:
-    1. Đọc `README.md` và file cấu hình gốc (`package.json`, `pyproject.toml`, `Cargo.toml`...) để nắm kiến trúc tổng thể và entry point.
-    2. Quét cây thư mục (`docs/`, `src/`, `examples/`, `packages/`...) hoặc giao `code-explorer` định vị **3–7 file mã nguồn và docs cốt lõi** cài đặt tính năng người dùng yêu cầu (không dừng lại ở việc chỉ tóm tắt `README.md`).
-- **Xong khi**: Có danh sách cụ thể các tài liệu và đường dẫn file mã nguồn cốt lõi cần mở đọc sâu để giải quyết yêu cầu của người dùng.
+- **Có `resource.md`**: đọc nó, chọn các nguồn Tier 1/2 trả lời được 4 câu: dùng để làm gì, gồm thành phần nào, chạy thế nào, khác gì các lựa chọn liền kề.
+- **Chỉ có link GitHub / repo local**: đọc `README.md`, file cấu hình gốc (`package.json`, `pyproject.toml`…), quét `docs/`, `src/`, `examples/` để định vị 3–5 file cốt lõi.
+- **Xong khi**: có danh sách nguồn cần đọc và câu hỏi trọng tâm của người dùng.
 
-### Bước 2: Khai thác sâu tài liệu & Mã nguồn (Deep Extraction)
+### Bước 2: Đọc và rút mindset
 
-- Đọc nội dung các tài liệu Tier 1/2/3 và các file mã nguồn được trỏ tới.
-- Khi đọc mã nguồn hoặc docs API, trích xuất chính xác:
-  - Chữ ký hàm/interface, kiểu dữ liệu, cờ CLI.
-  - Luồng điều khiển từ lúc gọi đến lúc kết thúc (state transitions, lifecycle).
-  - Cách xử lý lỗi, hủy tác vụ (abort/cancel), dọn dẹp tài nguyên (cleanup), và giới hạn (concurrency/timeout).
-- **Xong khi**: Toàn bộ các nguồn chính dùng trong báo cáo đã được đọc xác thực (`✅`) và có đủ dữ kiện code/cơ chế thực tế.
+- Đọc các nguồn đã chọn (có thể giao `code-explorer`, `docs-researcher` nếu nguồn lớn).
+- Rút ra: bài toán gốc, 3–5 nguyên lý thiết kế (mindset), các thành phần chính, 1 luồng chạy điển hình, 3–5 quyết định/bẫy quan trọng nhất.
+- **Xong khi**: mỗi ý định viết đều gắn được với một nguồn đã đọc.
 
-### Bước 3: Đối chiếu chéo & Kiểm chứng (Triangulation)
+### Bước 3: Chọn 2–3 tài liệu "Đọc tiếp"
 
-- Đối chiếu giữa Docs và Mã nguồn thực tế: Nếu docs viết một kiểu nhưng code cài đặt có điểm khác biệt hoặc có bug/giới hạn ngầm, ghi nhận rõ cả hai kèm `file:line`.
-- **Xong khi**: Không còn mâu thuẫn nào giữa các nguồn bị bỏ sót và mọi khẳng định đều gắn được với nguồn gốc.
+Chọn **2–3 tài liệu** (không hơn) để người học đọc chi tiết, theo thứ tự ưu tiên:
+
+1. Docs chính thống / spec / design doc chính chủ (Tier 1).
+2. Mã nguồn hoặc README chuẩn của repo chính thức (Tier 2), chỉ rõ file/thư mục.
+3. Tutorial chính chủ hoặc bài phân tích của đội kỹ thuật / chuyên gia uy tín (Tier 3–4).
+
+Mỗi tài liệu phủ một vai trò khác nhau (ví dụ: 1 cái cho khái niệm & kiến trúc, 1 cái cho API/code, 1 cái cho thực hành hoặc vận hành), và cả bộ đọc được theo thứ tự sau khi xong `report.md`.
+
+- **Xong khi**: mỗi tài liệu có lý do chọn, phần cụ thể cần đọc, và câu hỏi người học sẽ trả lời được sau khi đọc.
 
 ### Bước 4: Viết `report.md`
 
-- Biên soạn `report.md` tại thư mục người dùng yêu cầu (hoặc cùng thư mục với `resource.md`) theo khung chuẩn bên dưới.
-- Viết bằng **tiếng Việt**; giữ nguyên tên API, lệnh CLI, đường dẫn file, đoạn code và thuật ngữ kỹ thuật gốc bằng tiếng Anh.
-- **Xong khi**: File `report.md` đã được lưu, mọi khẳng định đều có trích dẫn `✅`/`🔎`/`⚠️`, có sơ đồ luồng và code mẫu trích từ nguồn thật.
+Ghi vào thư mục người dùng yêu cầu (mặc định cùng thư mục với `resource.md`), viết **tiếng Việt**, giữ nguyên tên API, lệnh, đường dẫn và thuật ngữ gốc tiếng Anh.
 
-## Khung chuẩn của `report.md`
+- **Xong khi**: file đã lưu, đúng khung dưới, trong ngân sách độ dài, mọi ý kỹ thuật có nguồn.
 
-Tùy theo yêu cầu của người dùng mà điều chỉnh độ sâu từng phần, nhưng cấu trúc chuẩn gồm các mục sau (chỉ giữ mục có thông tin thực chất):
+## Khung `report.md`
 
 ```markdown
-# Báo cáo học tập: <Tên chủ đề>
+# Tổng quan: <Tên chủ đề>
 
-## 1. Hệ thống này dùng để làm gì?
+> Đọc trong ~10–15 phút để nắm mindset. Chi tiết: xem mục 7 "Đọc tiếp". Nguồn đầy đủ: [resource.md](resource.md).
 
-- **Bài toán**: <1–2 câu bằng lời thường: ai gặp vấn đề gì mà cần hệ thống này>
-- **Ví dụ tình huống thực tế**: <1 kịch bản cụ thể, có nhân vật/bước đi>
-- **Không dùng khi / Ngoài phạm vi**: <Ranh giới; nhầm lẫn thường gặp với công nghệ khác>
-- **Tóm tắt 3–5 điểm mấu chốt**: <Gạch đầu dòng ngắn kèm nguồn ✅>
+## 1. Dùng để làm gì?
 
-## 2. Kiến trúc tổng quan: gồm những thành phần chính nào?
+- **Bài toán**: <1–2 câu lời thường: ai gặp vấn đề gì>
+- **Ví dụ**: <1 tình huống cụ thể, 2–3 câu>
+- **Không phải là / Ngoài phạm vi**: <ranh giới, nhầm lẫn hay gặp>
 
-- **Bảng thành phần**: <Tên | là gì (1 câu thường) | vai trò | nơi cài đặt `file:line`>
-- **Sơ đồ tổng thể** (Mermaid `flowchart`): các thành phần nối với nhau thế nào.
-- **Một luồng chạy hoàn chỉnh từ đầu đến cuối** (Mermaid `sequenceDiagram`) + giải thích từng bước bằng ví dụ ở mục 1.
+## 2. Mindset cốt lõi
 
-## 3. Chi tiết từng thành phần
+<3–5 nguyên lý, mỗi cái 1–2 câu: "nghĩ về nó thế này" + vì sao, kèm nguồn ✅>
 
-(Mỗi thành phần ở bảng mục 2 là một tiểu mục `### 3.x`, theo cùng mẫu:)
+## 3. Gồm những gì?
 
-- **Là gì & làm gì**: <2–3 câu + ví dụ>
-- **Hợp đồng / API cốt lõi**: <Chữ ký hàm, tham số, giá trị trả về kèm nguồn `file:line` ✅>
-- **Mẫu code chuẩn** (trích hoặc rút gọn từ nguồn thật, ghi `path:line`).
-- **Quy tắc bắt buộc & Bẫy hay gặp**: <Vòng đời, abort, lỗi, timeout, khác biệt docs vs code... kèm nguồn ✅>
+<Bảng: Thành phần | Là gì (lời thường) | Vai trò>
+<1 sơ đồ Mermaid flowchart nối các thành phần>
 
-## 4. Vận hành, Quan sát & Chạy thử
+## 4. Chạy thế nào?
 
-- **Lệnh chạy thử tối giản**: <Lệnh CLI cụ thể>
-- **Cách quan sát & Debug**: <Log ở đâu, sự kiện nào báo hoàn tất, kiểm tra rò rỉ tài nguyên>
+<Một luồng điển hình 4–7 bước đánh số, dùng lại ví dụ ở mục 1. Tuỳ chọn 1 sequenceDiagram nếu luồng có nhiều bên.>
+<Tuỳ chọn: 1 đoạn code ≤ 15 dòng cho hợp đồng cốt lõi, kèm `path:line`.>
 
-## 5. So sánh: kiến trúc cũ / hiện tại / tương lai
+## 5. Quyết định thiết kế & bẫy quan trọng
 
-- **Cũ → nay**: <Cách làm trước đây hoặc phiên bản trước; điều gì đổi và vì sao (changelog, what's-new, migration guide ✅)>
-- **Hiện tại (đặt cạnh các lựa chọn liền kề)**: <Bảng so sánh: tiêu chí | công nghệ này | lựa chọn khác; khi nào chọn cái nào ✅>
-- **Tương lai**: <Roadmap/draft/issue đang mở; việc nào đã có nguồn, việc nào chưa kiểm chứng ✅/🔎>
+<3–5 gạch đầu dòng: lựa chọn A hay B và hệ quả, hoặc bẫy hay gặp + cách tránh, kèm nguồn ✅>
 
-## 7. Câu hỏi mở / Chưa kiểm chứng
+## 6. So sánh nhanh
 
-- <Những điểm tài liệu chưa nói rõ hoặc cần viết test chạy thực tế mới kết luận được>
+<Bảng ngắn: tiêu chí | chủ đề này | 1–3 lựa chọn liền kề / phiên bản cũ. 1 câu "khi nào chọn cái nào". Không có nguồn thì ghi "chưa kiểm chứng".>
 
-## 8. Nguồn đã dùng trong báo cáo
+## 7. Đọc tiếp (2–3 tài liệu uy tín)
 
-- ✅ [Tên nguồn 1](<URL hoặc path>) — <Thông tin đã lấy>
-- ✅ [Tên nguồn 2](<URL hoặc path>) — <Thông tin đã lấy>
+1. **[<Tên tài liệu>](<URL hoặc path>)** — <Docs chính thống / Repo / Bài phân tích>, <tác giả/tổ chức, phiên bản/năm> ✅
+   - **Vì sao đọc**: <1 câu: nó dạy điều gì mà report chỉ lướt>
+   - **Đọc phần nào**: <mục / file cụ thể>
+   - **Đọc xong trả lời được**: <1–2 câu hỏi>
+2. ...
+3. ...
+
+## 8. Câu hỏi mở
+
+- <Điểm chưa kiểm chứng hoặc cần chạy thử mới kết luận được; bỏ mục này nếu không có>
 ```
+
+## Lỗi hay gặp
+
+| Lỗi | Sửa |
+|---|---|
+| Report dài như tài liệu tham khảo, chép nhiều code | Giữ 1 đoạn code hợp đồng ≤ 15 dòng; chi tiết chuyển sang mục "Đọc tiếp" |
+| Tóm tắt rời rạc từng link | Gộp theo trục kiến thức của khung |
+| Mục "Đọc tiếp" liệt kê 5–10 link | Chọn đúng 2–3, mỗi cái một vai trò, có "đọc phần nào" |
+| Đề xuất blog SEO, video, bài không rõ tác giả | Chỉ chọn docs chính thống, repo chính thức, đội kỹ thuật / chuyên gia uy tín |
+| Mindset viết thành định nghĩa sách giáo khoa | Viết dạng "nghĩ về nó thế này vì…", gắn với bài toán ở mục 1 |

@@ -20,8 +20,8 @@ Repo này là những skill mình thấy thực sự hữu dụng. Bạn có th�
 | Skill | Làm gì |
 |---|---|
 | [`xt-research`](xt-research/SKILL.md) | Tìm và chấm điểm tài liệu về một chủ đề: docs chính thống trước, rồi GitHub, rồi blog uy tín. Kết quả lưu vào `resource.md`. |
-| [`xt-report`](xt-report/SKILL.md) | Đọc sâu các nguồn trong `resource.md`, link hoặc repo GitHub, rồi viết báo cáo học tập chi tiết, cô đọng vào `report.md`. |
-| [`xt-agent-teach`](xt-agent-teach/SKILL.md) | Tạo `AGENTS.md` để agent thành trợ giảng. Khi bạn hỏi, nó tra `report.md` trước, thiếu thì đào vào `resource.md` hoặc mã nguồn, vẫn thiếu thì tìm mới. |
+| [`xt-report`](xt-report/SKILL.md) | Đọc các nguồn trong `resource.md`, link hoặc repo GitHub, rồi viết `report.md` tổng quan ngắn (đọc 10–15 phút) để nắm mindset, kèm 2–3 tài liệu uy tín nên đọc tiếp để đi vào chi tiết. |
+| [`xt-agent-teach`](xt-agent-teach/SKILL.md) | Tạo `AGENTS.md` để agent thành trợ giảng. Khi bạn hỏi, nó tra `report.md` trước, rồi tới 2–3 tài liệu "Đọc tiếp", rồi `resource.md` hoặc mã nguồn, vẫn thiếu thì tìm mới. |
 
 ### Ghi chú và tài liệu
 
@@ -57,7 +57,7 @@ flowchart LR
 
 Ví dụ khi học một thư viện mới:
 1. `xt-research LangGraph` để gom tài liệu tốt nhất.
-2. `xt-report` để có bản tổng hợp đọc trong 20 phút.
+2. `xt-report` để nắm mindset trong 10–15 phút và biết nên đọc tiếp 2–3 tài liệu nào.
 3. `xt-agent-teach` để vừa học vừa hỏi agent.
 4. `xt-blog` khi muốn chia sẻ lại những gì đã học.
 
