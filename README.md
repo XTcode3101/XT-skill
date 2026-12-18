@@ -40,7 +40,7 @@ Spec, plan và code của agent viết cho máy đọc, người đọc rất m�
 |---|---|
 | [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn, dễ hiểu: hệ thống làm gì, tư duy thiết kế, các module, các luồng nghiệp vụ, các logic chính (xung đột, auth, lỗi…), chỗ agent làm khác yêu cầu. |
 | [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đưa một folder, skill đọc code và tài liệu rồi viết 2 bản. **Tổng quan:** hệ thống làm gì, các module, các luồng chính. **Chi tiết:** thêm tư duy thiết kế, logic chính, nhiệm vụ từng file và folder. |
-| [`xt-readme-agents`](xt-readme-agents/SKILL.md) | **Trước khi đăng dự án.** Từ 2 bản kiến trúc, viết `README.md` cho người (dự án làm gì, kiến trúc + luồng chính, cài đặt và chạy, nguồn tham khảo) và `AGENTS.md` cho coding agent (bản đồ dự án, quy tắc phải giữ, lệnh, cách đọc bản chi tiết theo từng việc). Lệnh, phiên bản, biến cấu hình đều được kiểm lại với code. |
+| [`xt-readme-agents`](xt-readme-agents/SKILL.md) | **Trước khi đăng dự án.** Từ 2 bản kiến trúc, viết `README.md` cho người (dự án làm gì, kiến trúc + luồng chính, cài đặt và chạy, nguồn tham khảo) và `AGENTS.md` cho coding agent (bản đồ dự án, quy tắc phải giữ, lệnh, cách đọc bản chi tiết theo từng việc). Lệnh, phiên bản, biến cấu hình đều được kiểm lại với code. Đồng thời dọn 2 bản kiến trúc cho sạch dấu vết lúc làm với agent (hội thoại, máy cá nhân, plan/review) và báo những thứ còn thiếu trước khi đăng (LICENSE, ghi bản quyền code chép…). |
 
 ## Các skill nối với nhau thế nào
 

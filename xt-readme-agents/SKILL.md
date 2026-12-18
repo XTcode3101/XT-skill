@@ -1,6 +1,6 @@
 ---
 name: xt-readme-agents
-description: 'Dùng khi người dùng gọi "xt-readme-agents", muốn viết hoặc cập nhật README.md và AGENTS.md cho một dự án code, nói "viết readme", "tạo agents.md", "hướng dẫn cài đặt và chạy", hoặc dự án đã có docs/explain-architecture-overview.md và explain-architecture-detail.md cần biến thành README cho người và AGENTS.md cho agent.'
+description: 'Dùng khi người dùng gọi "xt-readme-agents", muốn viết hoặc cập nhật README.md và AGENTS.md cho một dự án code, nói "viết readme", "tạo agents.md", "hướng dẫn cài đặt và chạy", chuẩn bị đăng dự án lên GitHub, hoặc dự án đã có docs/explain-architecture-overview.md và explain-architecture-detail.md cần biến thành README cho người và AGENTS.md cho agent.'
 ---
 
 # XT README + AGENTS — Cửa vào dự án cho người và cho agent
@@ -11,6 +11,8 @@ Người dùng chỉ một folder dự án (không chỉ thì lấy dự án hi�
 |---|---|---|
 | `README.md` | Người mới tới dự án | Dự án làm gì, kiến trúc + luồng chính, cài đặt và chạy. Đọc trong 5 phút |
 | `AGENTS.md` | Agent sắp sửa code | Bản đồ dự án, quy tắc phải giữ, lệnh, và **cách đọc `explain-architecture-detail.md`** khi cần sâu hơn |
+
+Skill cũng **dọn hai bản kiến trúc** cho sạch dấu vết quá trình phát triển, để cả repo sẵn sàng đăng công khai.
 
 Nguồn chính là hai bản kiến trúc của `xt-explain-architecture`. Code chỉ để **kiểm** những gì sẽ ghi thành lệnh, phiên bản, cổng, biến cấu hình. Không đọc lại toàn bộ code.
 
@@ -38,7 +40,21 @@ Bản kiến trúc có thể cũ hơn code. Mọi giá trị sẽ thành lệnh 
 
 Các nguồn lệch nhau (bản kiến trúc, docs vận hành, code): ghi theo code, và báo chỗ lệch trong câu trả lời cuối (đề xuất cập nhật bản kiến trúc).
 
-## Bước 3: Viết `README.md`
+## Bước 3: Dọn hai bản kiến trúc
+
+`xt-explain-architecture` viết cho người vừa nhờ agent code, nên còn dấu vết của quá trình đó. Sửa thẳng vào hai file, giữ nguyên nội dung kỹ thuật, chỉ đổi giọng và bỏ chi tiết riêng tư:
+
+| Dấu vết | Sửa thành |
+|---|---|
+| Mục "Bạn đã yêu cầu gì", câu "lấy từ hội thoại", "bạn đổi yêu cầu…" | Tên mục "Yêu cầu và phạm vi" (giữ số mục); kể yêu cầu như mục tiêu của dự án |
+| Giọng ngôi thứ nhất của agent ("Mình không chạy…", "mình thấy…") | Câu trung tính ("Quan sát khi đọc code, chưa chạy thử ngoài bộ test") |
+| Chi tiết máy và mạng của người dùng: hệ điều hành máy dev (`Win10`), "proxy công ty", IP nội bộ, đường dẫn home, tên user | Từ chung: "máy chạy agent", "proxy HTTP", IP mẫu (`10.0.0.5`), `/home/user/...` |
+| Nhắc tới quá trình làm: "từ review", "so với plan", "lần trước", tên nhánh, mã commit, ngày giờ phiên làm | Bỏ, hoặc nói thành sự thật về code hiện tại ("Ngoài thiết kế ban đầu, code còn có…") |
+| Link tới file không còn trong repo (spec, plan, design, ghi chú) | Bỏ link, giữ tên tài liệu dạng chữ nếu câu cần |
+
+Đổi tên mục nào thì nhớ tên mới để AGENTS.md trỏ đúng ở bước 5. Mục lục đầu bản chi tiết (link neo `#...`) phải sửa theo.
+
+## Bước 4: Viết `README.md`
 
 Viết cho người chưa biết gì về dự án. Thuật ngữ xuất hiện lần đầu thì giải thích ngay bằng một cụm ngắn. Không có `file:line`.
 
@@ -80,7 +96,7 @@ Viết cho người chưa biết gì về dự án. Thuật ngữ xuất hiện 
 <link tới bản tổng quan, bản chi tiết, AGENTS.md, docs vận hành/thiết kế còn trong repo.>
 ```
 
-## Bước 4: Viết `AGENTS.md`
+## Bước 5: Viết `AGENTS.md`
 
 Viết cho agent: dày thông tin, ít lời dẫn, được dùng tên hàm, tên file. **Không có số dòng ở bất kỳ đâu trong AGENTS.md** (kể cả khi trích từ bản chi tiết): ghi tên file + tên hàm. Dài khoảng 80–120 dòng. **AGENTS.md là bản đồ và luật, không phải bản sao của bản chi tiết.** Thứ gì đã có trong bản chi tiết thì trỏ tới mục của nó; chỉ chép vào AGENTS.md những gì agent cần ở **mọi** lượt làm việc.
 
@@ -120,8 +136,9 @@ Bản chi tiết dài, đọc cả file là phí context. Mục này dạy agent
 4. **Quy ước đường dẫn** của bản chi tiết (nếu nó viết tắt như `server/` = `packages/…/src/`), chép 1 dòng.
 5. **`file:line` trong bản chi tiết có thể đã lệch:** mở code xác nhận trước khi dựa vào.
 
-## Bước 5: Tự kiểm tra
+## Bước 6: Tự kiểm tra
 
+- Grep lại hai bản kiến trúc, README, AGENTS.md: không còn dấu vết ở bảng bước 3 (thử các từ `hội thoại`, `Mình`, `review`, `plan`, tên hệ điều hành máy dev, IP không phải IP mẫu).
 - Mọi lệnh trong hai file có trong `scripts` (hoặc tương đương) hoặc là lệnh hệ thống chuẩn.
 - Không có số dòng trong AGENTS.md; mọi tham chiếu tới bản chi tiết có số mục và tên mục khớp đúng một tiêu đề có thật (so với kết quả grep `^#` của bản chi tiết).
 - README không có `file:line`; thuật ngữ đầu tiên đều có lời giải thích.
@@ -129,9 +146,13 @@ Bản chi tiết dài, đọc cả file là phí context. Mục này dạy agent
 - Mục "Nguồn và dự án tham khảo": mỗi link repo và giấy phép khớp metadata của gói.
 - Không có giá trị bí mật; không có thông tin chỉ đúng trên máy người dùng (IP riêng, đường dẫn home) trừ khi là ví dụ ghi rõ là ví dụ.
 
-## Bước 6: Trả lời người dùng
+## Bước 7: Trả lời người dùng
 
-Ngắn: link hai file, các chỗ bản kiến trúc lệch code (nếu có), và các phần người dùng nên tự điền (giấy phép, liên hệ…) nếu thấy thiếu.
+Ngắn: link hai file, những gì đã dọn trong hai bản kiến trúc, các chỗ bản kiến trúc lệch code (nếu có). Rồi báo **những thứ còn thiếu trước khi đăng**, chỉ báo, không tự làm vì đó là quyết định của người dùng:
+- chưa có `LICENSE`;
+- file chép từ dự án khác mà thiếu dòng bản quyền gốc theo giấy phép của nó;
+- `package.json` (hoặc tương đương) thiếu `description`, `license`, `repository`;
+- chưa có ảnh chụp giao diện (nếu dự án có giao diện).
 
 ## Cách viết
 
