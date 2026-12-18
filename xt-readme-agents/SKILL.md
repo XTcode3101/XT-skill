@@ -54,6 +54,13 @@ Các nguồn lệch nhau (bản kiến trúc, docs vận hành, code): ghi theo 
 
 Đổi tên mục nào thì nhớ tên mới để AGENTS.md trỏ đúng ở bước 5. Mục lục đầu bản chi tiết (link neo `#...`) phải sửa theo.
 
+### Giấy phép (mặc định MIT)
+
+- Chưa có `LICENSE` và người dùng không nói giấy phép khác: tạo `LICENSE` với nguyên văn MIT License, năm hiện tại, chủ bản quyền là `git config user.name` (báo tên đã dùng trong câu trả lời để người dùng đổi nếu muốn). Đã có `LICENSE` thì giữ nguyên.
+- Thêm `"license": "MIT"` (hoặc giấy phép đang có) vào `package.json` gốc và các package con (hoặc `pyproject.toml`…), kèm `description` nếu thiếu. Không tự điền `repository` khi chưa biết URL.
+- File chép từ dự án khác: dòng đầu ghi link nguồn trên GitHub và dòng bản quyền + giấy phép gốc (lấy từ file `LICENSE` của dự án đó). Đường dẫn trên máy local không thay được link.
+- Chưa có `.gitattributes`: tạo với `* text=auto eol=lf` rồi `git add --renormalize .` nếu là repo git.
+
 ## Bước 4: Viết `README.md`
 
 Viết cho người chưa biết gì về dự án. Thuật ngữ xuất hiện lần đầu thì giải thích ngay bằng một cụm ngắn. Không có `file:line`.
@@ -91,6 +98,9 @@ Viết cho người chưa biết gì về dự án. Thuật ngữ xuất hiện 
 
 ## Nguồn và dự án tham khảo
 <dự án/thư viện mà dự án này xây trên: tên + link repo + giấy phép + phiên bản ghim, mỗi cái 1 dòng nói dùng vào việc gì. Thêm file chép từ dự án khác và ý tưởng/ví dụ đã dựa vào. Lấy từ nguồn đã kiểm ở bước 2.>
+
+## Giấy phép
+<[MIT](LICENSE) hoặc giấy phép đang dùng; 1 câu về mã chép từ dự án khác và giấy phép của nó nếu có.>
 
 ## Tài liệu thêm
 <link tới bản tổng quan, bản chi tiết, AGENTS.md, docs vận hành/thiết kế còn trong repo.>
@@ -148,11 +158,10 @@ Bản chi tiết dài, đọc cả file là phí context. Mục này dạy agent
 
 ## Bước 7: Trả lời người dùng
 
-Ngắn: link hai file, những gì đã dọn trong hai bản kiến trúc, các chỗ bản kiến trúc lệch code (nếu có). Rồi báo **những thứ còn thiếu trước khi đăng**, chỉ báo, không tự làm vì đó là quyết định của người dùng:
-- chưa có `LICENSE`;
-- file chép từ dự án khác mà thiếu dòng bản quyền gốc theo giấy phép của nó;
-- `package.json` (hoặc tương đương) thiếu `description`, `license`, `repository`;
-- chưa có ảnh chụp giao diện (nếu dự án có giao diện).
+Ngắn: link hai file, những gì đã dọn trong hai bản kiến trúc, các chỗ bản kiến trúc lệch code (nếu có). Kèm phần giấy phép đã làm (tạo `LICENSE` MIT với chủ bản quyền nào, file nào được thêm dòng bản quyền gốc). Rồi báo **những thứ còn thiếu trước khi đăng** mà skill không tự làm:
+- `repository` trong `package.json` (chưa biết URL);
+- ảnh chụp giao diện (nếu dự án có giao diện);
+- file chép từ dự án khác mà không tìm được giấy phép gốc.
 
 ## Cách viết
 
