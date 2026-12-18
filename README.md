@@ -34,12 +34,13 @@ Repo này là những skill mình thấy thực sự hữu dụng. Bạn có th�
 
 ### Hiểu code do agent viết
 
-Spec, plan và code của agent viết cho máy đọc, người đọc rất mệt. Hai skill này viết lại cho người: nhắc ngắn bạn đã yêu cầu gì, rồi tập trung vào **những gì agent tự quyết**.
+Spec, plan và code của agent viết cho máy đọc, người đọc rất mệt. Hai skill đầu viết lại cho người: nhắc ngắn bạn đã yêu cầu gì, rồi tập trung vào **những gì agent tự quyết**.
 
 | Skill | Làm gì |
 |---|---|
 | [`xt-explain-plan`](xt-explain-plan/SKILL.md) | **Trước khi code.** Gộp spec và plan thành `explain-plan.md` ngắn, dễ hiểu: hệ thống làm gì, tư duy thiết kế, các module, các luồng nghiệp vụ, các logic chính (xung đột, auth, lỗi…), chỗ agent làm khác yêu cầu. |
 | [`xt-explain-architecture`](xt-explain-architecture/SKILL.md) | **Sau khi code.** Đưa một folder, skill đọc code và tài liệu rồi viết 2 bản. **Tổng quan:** hệ thống làm gì, các module, các luồng chính. **Chi tiết:** thêm tư duy thiết kế, logic chính, nhiệm vụ từng file và folder. |
+| [`xt-readme-agents`](xt-readme-agents/SKILL.md) | **Trước khi đăng dự án.** Từ 2 bản kiến trúc, viết `README.md` cho người (dự án làm gì, kiến trúc + luồng chính, cài đặt và chạy, nguồn tham khảo) và `AGENTS.md` cho coding agent (bản đồ dự án, quy tắc phải giữ, lệnh, cách đọc bản chi tiết theo từng việc). Lệnh, phiên bản, biến cấu hình đều được kiểm lại với code. |
 
 ## Các skill nối với nhau thế nào
 
@@ -53,6 +54,7 @@ flowchart LR
   S --> D
   P[spec + plan] --> X[xt-explain-plan]
   X -.->|agent code xong| Y[xt-explain-architecture]
+  Y -->|2 bản kiến trúc| R[xt-readme-agents]
 ```
 
 Ví dụ khi học một thư viện mới:
@@ -94,6 +96,7 @@ Gọi tên skill trong lúc chat với agent, ví dụ:
 xt-standard-note NOTE.md
 xt-explain-plan docs/superpowers/plans/2026-12-10-feature.md
 xt-explain-architecture D:/my-project
+xt-readme-agents D:/my-project
 ```
 
 Agent cũng tự dùng skill khi yêu cầu của bạn khớp với mô tả, ví dụ khi bạn nói "plan dài quá đọc không hiểu" hoặc "chuẩn hóa note này giúp mình".
