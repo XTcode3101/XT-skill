@@ -1,6 +1,6 @@
 ---
 name: xt-explain-architecture
-description: 'Dùng khi người dùng gọi "xt-explain-architecture", vừa code xong và muốn hiểu agent đã làm gì, cần tài liệu kiến trúc từ code thật (bản tổng quan và bản chi tiết), hỏi "hệ thống này chạy thế nào", "mỗi file làm gì", "agent đã code những gì", hoặc cần file explain-architecture.'
+description: 'Dùng khi người dùng gọi "xt-explain-architecture", vừa code xong và muốn hiểu agent đã làm gì, cần tài liệu kiến trúc từ code thật (bản tổng quan và bản chi tiết), hỏi "hệ thống này chạy thế nào", "mỗi file làm gì", "agent đã code những gì", hoặc cần file explain-tên-dự-án-architecture.'
 ---
 
 # XT Explain Architecture — Hệ thống đang chạy thế nào
@@ -9,8 +9,15 @@ Người dùng đưa một folder. Skill tự tìm code và tài liệu trong đ
 
 | File | Để làm gì | Ai làm |
 |---|---|---|
-| `docs/explain-architecture-overview.md` | **Tổng quan**: hệ thống làm gì, các module chính, các luồng nghiệp vụ chính gắn với module. Ngắn gọn, dễ hiểu. | Một agent (agent chính) |
-| `docs/explain-architecture-detail.md` | **Chi tiết**: như trên nhưng đầy đủ hơn, thêm tư duy thiết kế, các logic chính (xung đột, auth, lỗi, giới hạn…), nhiệm vụ file và folder, chỗ code khác yêu cầu. Vẫn viết cho người đọc dễ hiểu; `file:line` để ở những chỗ quan trọng cho ai muốn mở code kiểm. | Các subagent đọc, agent chính gộp và viết |
+| `docs/explain-<tên-dự-án>-architecture-overview.md` | **Tổng quan**: hệ thống làm gì, các module chính, các luồng nghiệp vụ chính gắn với module. Ngắn gọn, dễ hiểu. | Một agent (agent chính) |
+| `docs/explain-<tên-dự-án>-architecture-detail.md` | **Chi tiết**: như trên nhưng đầy đủ hơn, thêm tư duy thiết kế, các logic chính (xung đột, auth, lỗi, giới hạn…), nhiệm vụ file và folder, chỗ code khác yêu cầu. Vẫn viết cho người đọc dễ hiểu; `file:line` để ở những chỗ quan trọng cho ai muốn mở code kiểm. | Các subagent đọc, agent chính gộp và viết |
+
+**Đặt tên file:** `<tên-dự-án>` viết thường, không dấu, nối bằng gạch ngang (vd folder `XT Shop` → `xt-shop`). Lấy theo thứ tự:
+1. Tên người dùng nói trong yêu cầu.
+2. Tên folder được giải thích (là gốc repo thì lấy tên repo).
+3. Tên folder quá chung chung (`src`, `app`, `backend`, `project`…): lấy tên trong file build (`package.json`, `pyproject.toml`…) hoặc tiêu đề README.
+
+Hai bản luôn dùng cùng một tên, vd `explain-xt-shop-architecture-overview.md` và `explain-xt-shop-architecture-detail.md`. Các skill khác tìm file theo mẫu này nên không tự đổi kiểu tên.
 
 Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản nằm ở **những gì agent tự quyết khi code**: cách chia module, cách các tình huống sử dụng chạy qua code, các quy tắc xử lý lỗi và xung đột.
 
@@ -18,7 +25,7 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản n�
 
 ### Bước 1: Tìm đầu vào trong folder
 - Folder là thứ người dùng chỉ; không chỉ thì lấy dự án hiện tại.
-- **Tài liệu:** README, `docs/`, spec và plan (`docs/superpowers/specs|plans/`, `PLAN.md`…), `explain-plan.md`, các file `.md` mô tả kiến trúc. Nhiều spec qua nhiều đợt thì lấy các spec còn hiệu lực, bỏ spec đã bị thay.
+- **Tài liệu:** README, `docs/`, spec và plan (`docs/superpowers/specs|plans/`, `PLAN.md`…), `explain-*-plan*.md` (hoặc tên cũ `explain-plan*.md`), các file `.md` mô tả kiến trúc. Nhiều spec qua nhiều đợt thì lấy các spec còn hiệu lực, bỏ spec đã bị thay.
 - **Code:** cây thư mục, điểm vào (main, server, router, màn hình, CLI), file cấu hình build và dependency. Bỏ qua thư viện, file build, file sinh tự động.
 - Folder có nhiều phần lớn (backend, frontend, nhiều service) thì làm cả folder, mỗi phần là một nhóm module; chỉ hỏi khi folder chứa nhiều dự án không liên quan nhau.
 - Không đọc file bí mật (`.env`, khóa, token); chỉ ghi là có tồn tại.
@@ -26,7 +33,7 @@ Người đọc đã biết mình yêu cầu gì. Giá trị của hai bản n�
 ### Bước 2: Viết bản tổng quan (agent chính, một mình)
 Đọc tài liệu và đọc lướt code: cấu trúc thư mục, điểm vào, các file chính của từng phần. Đủ để biết hệ thống làm gì, chia những module nào, có những luồng nào — không cần đọc từng dòng.
 
-`docs/explain-architecture-overview.md` gồm đúng ba phần:
+`docs/explain-<tên-dự-án>-architecture-overview.md` gồm đúng ba phần:
 
 **1. Hệ thống làm gì** — 3–5 câu lời thường: ai dùng, dùng để làm gì, nằm ở đâu trong hệ thống lớn hơn. Kèm sơ đồ mermaid `flowchart` tổng thể: người dùng, hệ thống, các dịch vụ bên ngoài.
 
@@ -66,7 +73,7 @@ Không gọi được subagent thì agent chính tự làm cả hai vai, theo đ
 ### Bước 5: Viết bản chi tiết
 Agent chính tổng hợp và **viết lần lượt từng mục theo thứ tự** (mục trước làm nền cho mục sau: từ Bối cảnh & Yêu cầu → Tư duy thiết kế & Module → Luồng nghiệp vụ → Logic chính → Điểm bất thường & Bảng file), để thông tin ở phần sau kế thừa tự nhiên từ phần trước, không bị rời rạc hay lặp ý.
 
-`docs/explain-architecture-detail.md` dùng các mục lớn dưới đây làm khung (theo thứ tự). **Đây chỉ là khung mục lớn** — cách trình bày chi tiết bên trong mỗi mục (đoạn văn giải thích, bảng, sơ đồ Mermaid, danh sách đánh số hay gạch đầu dòng) linh hoạt theo độ phức tạp của hệ thống và kết quả subagent trả về, ưu tiên **trình bày đẹp, thoáng mắt, dễ đọc**, không ép khuôn gạch đầu dòng cứng nhắc.
+`docs/explain-<tên-dự-án>-architecture-detail.md` dùng các mục lớn dưới đây làm khung (theo thứ tự). **Đây chỉ là khung mục lớn** — cách trình bày chi tiết bên trong mỗi mục (đoạn văn giải thích, bảng, sơ đồ Mermaid, danh sách đánh số hay gạch đầu dòng) linh hoạt theo độ phức tạp của hệ thống và kết quả subagent trả về, ưu tiên **trình bày đẹp, thoáng mắt, dễ đọc**, không ép khuôn gạch đầu dòng cứng nhắc.
 
 **Đầu file** — link sang bản tổng quan; folder đã đọc; ngày viết; link tương đối tới các tài liệu đã dùng; mục lục.
 
@@ -91,7 +98,7 @@ Mỗi phần mở đầu bằng 1–2 câu tóm ý của phần đó, rồi mớ
 - Mỗi module một bảng `| File | Làm gì |`: mỗi file 1 câu, kèm 1–3 hàm/lớp quan trọng nhất trong cùng ô (`tên` — việc nó làm). File nhỏ cùng loại (helper, kiểu dữ liệu, hằng số) gom thành một dòng.
 - Test, cấu hình, tài nguyên tĩnh: gom mỗi loại một dòng (vd "`test/` — 26 file, chạy bằng `npm test`").
 
-Đã có hai file cùng folder thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi). Không có `docs/` thì tạo.
+Đã có hai bản của cùng dự án thì cập nhật (giữ phần còn đúng, sửa phần code đã đổi). Chúng còn mang tên cũ (`explain-architecture-overview.md`, `explain-architecture-detail.md`) thì đổi sang tên mới, sửa mọi link trỏ tới chúng, không để lại hai bản song song. Không có `docs/` thì tạo.
 
 ### Bước 6: Tự kiểm tra
 - **Bản chi tiết:** lấy ngẫu nhiên 5 `file:line`, mở code xác nhận đúng chỗ. Mọi module ở phần 3 có mặt ở phần 7; mọi file code đều có chỗ ở phần 7 (riêng hoặc trong một dòng gom). Phần 4 không có mục nào tên là endpoint hay tên hàm; phần 5 không có mục nào tên là tên file. Đọc lướt từng phần: câu nào dày tên kỹ thuật mà thiếu lời giải thích thì viết lại.

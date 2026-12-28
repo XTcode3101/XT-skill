@@ -1,11 +1,11 @@
 ---
 name: xt-explain-plan
-description: 'Dùng khi người dùng gọi "xt-explain-plan", muốn hiểu agent sắp làm gì trước khi code, nói "plan/spec khó đọc", "giải thích plan cho dễ hiểu", "bạn sẽ làm những gì", "logic của plan là gì", hoặc cần file explain-plan.md trước khi duyệt plan.'
+description: 'Dùng khi người dùng gọi "xt-explain-plan", muốn hiểu agent sắp làm gì trước khi code, nói "plan/spec khó đọc", "giải thích plan cho dễ hiểu", "bạn sẽ làm những gì", "logic của plan là gì", hoặc cần file explain-tên-dự-án-plan.md trước khi duyệt plan.'
 ---
 
 # XT Explain Plan — Agent sắp làm gì
 
-Spec và plan viết cho agent làm theo. `explain-plan.md` viết cho **người duyệt**: đọc xong, họ hiểu agent sắp xây gì, chia thành những module nào, các luồng nghiệp vụ sẽ chạy qua module ra sao, và agent đã tự quyết những gì.
+Spec và plan viết cho agent làm theo. `explain-<tên-dự-án>-plan.md` viết cho **người duyệt**: đọc xong, họ hiểu agent sắp xây gì, chia thành những module nào, các luồng nghiệp vụ sẽ chạy qua module ra sao, và agent đã tự quyết những gì.
 
 Người đọc đã biết mình yêu cầu gì. Giá trị của bản này nằm ở **những điều họ chưa biết**: cách agent hiểu yêu cầu, tư duy đằng sau thiết kế, các quy tắc nó tự đặt ra, chỗ nó làm khác hoặc làm thêm.
 
@@ -39,8 +39,15 @@ Chỉ giao subagent khi **có nhiều plan lớn, độc lập nhau** (mỗi pla
 - **Quy tắc có từ trước:** chỉ đưa vào khi nó ảnh hưởng tới hành vi mới, ghi "(giữ như cũ)".
 - Tên lệnh, tên cấu hình người đọc sẽ tự gõ, và tên thành phần người đọc đã biết (tên dịch vụ, database): giữ nguyên, kèm công dụng ở lần đầu.
 
-### Bước 4: Viết `docs/explain-plan.md`
-Không có `docs/` thì để cạnh file plan. Đã có file cùng tên: link plan ở đầu file trùng thì cập nhật, khác thì tạo `explain-plan-<chủ-đề>.md`.
+### Bước 4: Viết `docs/explain-<tên-dự-án>-plan.md`
+**Đặt tên file:** `<tên-dự-án>` viết thường, không dấu, nối bằng gạch ngang (vd folder `XT Shop` → `xt-shop`). Lấy theo thứ tự:
+1. Tên người dùng nói trong yêu cầu.
+2. Tên folder gốc của dự án mà plan thuộc về (là gốc repo thì lấy tên repo).
+3. Tên folder quá chung chung (`src`, `app`, `backend`, `project`…): lấy tên trong file build (`package.json`, `pyproject.toml`…) hoặc tiêu đề README.
+
+Dùng đúng tên mà `xt-explain-architecture` dùng cho dự án này, để các bản giải thích nằm cạnh nhau (vd `explain-xt-shop-plan.md`, `explain-xt-shop-architecture-overview.md`).
+
+Không có `docs/` thì để cạnh file plan. Đã có file cùng tên: link plan ở đầu file trùng thì cập nhật, khác thì tạo `explain-<tên-dự-án>-plan-<chủ-đề>.md`. Bản của cùng plan còn mang tên cũ (`explain-plan.md`, `explain-plan-<chủ-đề>.md`) thì đổi sang tên mới, sửa mọi link trỏ tới nó, rồi cập nhật.
 
 File gồm đúng các phần sau, theo thứ tự:
 

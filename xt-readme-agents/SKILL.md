@@ -1,6 +1,6 @@
 ---
 name: xt-readme-agents
-description: 'Dùng khi người dùng gọi "xt-readme-agents", muốn viết hoặc cập nhật README.md và AGENTS.md cho một dự án code, nói "viết readme", "tạo agents.md", "hướng dẫn cài đặt và chạy", chuẩn bị đăng dự án lên GitHub, hoặc dự án đã có docs/explain-architecture-overview.md và explain-architecture-detail.md cần biến thành README cho người và AGENTS.md cho agent.'
+description: 'Dùng khi người dùng gọi "xt-readme-agents", muốn viết hoặc cập nhật README.md và AGENTS.md cho một dự án code, nói "viết readme", "tạo agents.md", "hướng dẫn cài đặt và chạy", chuẩn bị đăng dự án lên GitHub, hoặc dự án đã có docs/explain-tên-dự-án-architecture-overview.md và bản -detail.md cần biến thành README cho người và AGENTS.md cho agent.'
 ---
 
 # XT README + AGENTS — Cửa vào dự án cho người và cho agent
@@ -10,7 +10,7 @@ Người dùng chỉ một folder dự án (không chỉ thì lấy dự án hi�
 | File | Người đọc | Vai trò |
 |---|---|---|
 | `README.md` | Người mới tới dự án | Dự án làm gì, kiến trúc + luồng chính, cài đặt và chạy. Đọc trong 5 phút |
-| `AGENTS.md` | Agent sắp sửa code | Bản đồ dự án, quy tắc phải giữ, lệnh, và **cách đọc `explain-architecture-detail.md`** khi cần sâu hơn |
+| `AGENTS.md` | Agent sắp sửa code | Bản đồ dự án, quy tắc phải giữ, lệnh, và **cách đọc `explain-<tên-dự-án>-architecture-detail.md`** khi cần sâu hơn |
 
 Skill cũng **dọn hai bản kiến trúc** cho sạch dấu vết quá trình phát triển, để cả repo sẵn sàng đăng công khai.
 
@@ -18,7 +18,9 @@ Nguồn chính là hai bản kiến trúc của `xt-explain-architecture`. Code 
 
 ## Bước 1: Tìm nguồn
 
-- **Bản kiến trúc:** `docs/explain-architecture-overview.md` và `docs/explain-architecture-detail.md`.
+- **Bản kiến trúc:** `docs/explain-<tên-dự-án>-architecture-overview.md` và `docs/explain-<tên-dự-án>-architecture-detail.md`. Tìm bằng mẫu `docs/explain-*-architecture-overview.md` và `docs/explain-*-architecture-detail.md`.
+  - Có nhiều cặp: lấy cặp mang tên dự án đang làm; vẫn không rõ thì hỏi.
+  - Chỉ có tên cũ (`explain-architecture-overview.md`, `explain-architecture-detail.md`): vẫn dùng được, đổi sang tên mới theo quy tắc của `xt-explain-architecture` và sửa mọi link trỏ tới chúng.
   - Không có cả hai: dừng, đề xuất chạy `xt-explain-architecture` trước. Người dùng vẫn muốn làm luôn thì đọc lướt code như bước 2 của skill đó và ghi trong câu trả lời là README dựng không có bản kiến trúc.
   - Chỉ có bản tổng quan: viết được README; AGENTS.md bỏ mục "Đọc sâu" và ghi là chưa có bản chi tiết.
 - **Nguồn vận hành để kiểm:** `package.json` (scripts, `engines`, workspaces) hoặc file build tương ứng (`pyproject.toml`, `Makefile`, `Dockerfile`…), file mẫu cấu hình (`.env.example`), hướng dẫn chạy sẵn có (`docs/run.md`, `CONTRIBUTING.md`), entry point được bản chi tiết nhắc tới.
@@ -129,7 +131,7 @@ Viết cho agent: dày thông tin, ít lời dẫn, được dùng tên hàm, t�
 ## 4. Luồng chính
 <mỗi luồng 1 dòng: chuỗi module/hàm nó đi qua, dạng A → B → C.>
 
-## 5. Đọc sâu: explain-architecture-detail.md
+## 5. Đọc sâu: explain-<tên-dự-án>-architecture-detail.md
 <Xem khung ở dưới.>
 
 ## 6. Sau khi sửa code
